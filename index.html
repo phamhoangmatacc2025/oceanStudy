@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OceanStudy — Nền tảng học tập số &amp; trắc nghiệm thông minh</title>
+  <meta name="description"
+    content="Hệ thống học tập số OceanStudy (sáng lập bởi Phạm Hoàng): giao diện xanh biển hiện đại, gói Đề ôn 2.000đ & Toàn hệ thống 15.000đ, AI quét ảnh/tài liệu tạo đề, chấm điểm tức thì và giải thích lỗi sai." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OceanStudy" />
+  <meta property="og:title" content="OceanStudy — Nền tảng học tập thông minh THCS & THPT" />
+  <meta property="og:description"
+    content="Luyện đề THCS (6–9) & THPT (10–12), chấm điểm tức thì, sửa lỗi sai chi tiết, AI tạo đề từ Word/PDF/Ảnh & tìm đề bằng hình ảnh. Sáng lập bởi Phạm Hoàng." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Ambient ocean light orbs -->
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== FULLSCREEN LANDING / ACCESS GATE ==================== -->
+  <div class="gate-screen" id="gate-screen" hidden>
+    <div class="gate-topbar">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5L13.7 6.8L18 8.5L13.7 10.2L12 14.5L10.3 10.2L6 8.5L10.3 6.8L12 2.5Z" fill="currentColor"
+              opacity="0.96" />
+            <path d="M3 16.5C5.2 14.7 7.4 14.7 9.6 16.5C11.8 18.3 14 18.3 16.2 16.5C18.4 14.7 20 14.7 21 15.6"
+              stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M4.5 20.2C6.4 18.9 8.3 18.9 10.2 20.2C12.1 21.5 14 21.5 15.9 20.2C17.6 19 19 19 19.8 19.6"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>OceanStudy</strong>
+          <small>Smart Learning Platform · THCS &amp; THPT</small>
+        </span>
+      </div>
+      <div class="gate-top-actions">
+        <button class="icon-btn" id="btn-gate-theme" type="button" title="Đổi sáng / biển đêm"
+          aria-label="Đổi giao diện">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="gate-container">
+      <!-- Left: Inspiring Ocean Hero Opening -->
+      <div class="gate-hero">
+        <span class="gate-badge">🌊 Hệ thống học tập số thế hệ mới · Phiên bản Pro</span>
+        <h1 class="gate-title">Học thông minh hơn,<br /><span>bứt phá điểm số</span> mỗi ngày</h1>
+        <p class="gate-subtitle">
+          Không gian luyện thi trắc nghiệm sắc xanh biển truyền cảm hứng của <strong>Phạm Hoàng</strong> —
+          đầy đủ đề chuẩn 3 phần (ABCD · Đúng/Sai · Trả lời ngắn), chấm điểm tức thì, giải thích lỗi sai sâu sắc,
+          kho tài liệu tự động từ Word/PowerPoint/PDF/Ảnh và lời chúc ấm áp đồng hành cùng bạn.
+        </p>
+
+        <div class="gate-wish-card">
+          <span class="wish-icon" aria-hidden="true">✨</span>
+          <div>
+            <small>Lời chúc mở đầu từ Phạm Hoàng</small>
+            <p id="gate-wish-text">“Chúc bạn bước vào hành trình tri thức với tâm trí sáng suốt, mỗi câu trả lời hôm nay
+              là một bước gần hơn tới ước mơ!”</p>
+          </div>
+        </div>
+
+        <div class="gate-highlights">
+          <div class="gh-item"><span>🎯</span>
+            <div><strong>Chấm điểm &amp; Sửa sai ngay</strong><small>Hiện đáp án đúng, cảnh báo bẫy &amp; giải thích chi
+                tiết</small></div>
+          </div>
+          <div class="gh-item"><span>📂</span>
+            <div><strong>Đọc mọi file &amp; OCR ảnh</strong><small>Word, PowerPoint, Excel, PDF, CSV, TXT, ảnh đề
+                thi</small></div>
+          </div>
+          <div class="gh-item"><span>💳</span>
+            <div><strong>Gói 2k &amp; Gói 15k linh hoạt</strong><small>2.000đ = 1 đề vô hạn lượt mở · 15.000đ = toàn HT
+                (2 tuần)</small></div>
+          </div>
+          <div class="gh-item"><span>🏆</span>
+            <div><strong>Lộ trình &amp; Sổ câu sai</strong><small>Theo dõi XP, chuỗi ngày học &amp; lịch sử điểm
+                số</small></div>
+          </div>
+        </div>
+
+        <div class="gate-demo-row">
+          <button class="btn btn-amber btn-lg" id="btn-gate-try-demo" type="button">
+            ▶ Làm thử miễn phí 1 đề nhanh
+          </button>
+          <span class="gate-stats-inline" id="gate-stats-inline">Đã sẵn sàng 5 bộ đề · 4 tài liệu trọng tâm</span>
+        </div>
+      </div>
+
+      <!-- Right: Auth / Approval / VietQR 2k Card -->
+      <div class="gate-auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" data-auth-tab="login" type="button">Đăng nhập</button>
+          <button class="auth-tab" data-auth-tab="register" type="button">Đăng ký học</button>
+          <button class="auth-tab" data-auth-tab="code" type="button">Nhập mã</button>
+        </div>
+
+        <!-- TAB: LOGIN -->
+        <form class="auth-panel active" id="auth-panel-login" autocomplete="off">
+          <h3>Chào mừng bạn quay lại!</h3>
+          <p class="auth-desc">Đăng nhập bằng tài khoản học viên đã được duyệt.</p>
+          <div class="form-field">
+            <label for="login-username">Tên đăng nhập / SĐT / Email</label>
+            <input type="text" id="login-username" class="text-input" placeholder="VD: thinycute" required />
+          </div>
+          <div class="form-field">
+            <label for="login-password">Mật khẩu</label>
+            <input type="password" id="login-password" class="text-input" placeholder="Nhập mật khẩu..." required />
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit">Đăng nhập vào học →</button>
+
+          <div class="auth-pending-box" id="login-status-box" hidden></div>
+
+          <div class="auth-demo-hint">
+            <strong>💡 Ví dụ minh họa cách đăng nhập:</strong>
+            <div>• Họ tên: <code>Huỳnh Thị Ny</code> · Tài khoản: <code>thinycute</code></div>
+            <div>• Mật khẩu: tối thiểu <strong>4 chữ hoặc số</strong> (VD: <code>1234</code> / <code>abcd</code>)</div>
+            <div>• Chưa có tài khoản? Bấm tab <strong>Đăng ký học</strong> để tạo tài khoản, gửi xác nhận <strong>2.000đ
+                / 15.000đ</strong> và chờ Admin duyệt vào học!</div>
+          </div>
+        </form>
+
+        <!-- TAB: REGISTER + APPROVAL / 2K PAYMENT -->
+        <form class="auth-panel" id="auth-panel-register" autocomplete="off">
+          <h3>Đăng ký thành viên mới</h3>
+          <p class="auth-desc">Tạo tài khoản và chọn gói <strong>2.000đ (Đề ôn)</strong>, <strong>15.000đ (Toàn hệ
+              thống)</strong> hoặc <strong>chờ Admin duyệt</strong>.</p>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="reg-fullname">Họ và tên</label>
+              <input type="text" id="reg-fullname" class="text-input" placeholder="VD: Huỳnh Thị Ny" required />
+            </div>
+            <div class="form-field">
+              <label for="reg-grade">Khối lớp</label>
+              <select id="reg-grade" class="text-input">
+                <option value="12" selected>Khối 12 (THPT)</option>
+                <option value="11">Khối 11 (THPT)</option>
+                <option value="10">Khối 10 (THPT)</option>
+                <option value="9">Khối 9 (THCS)</option>
+                <option value="8">Khối 8 (THCS)</option>
+                <option value="7">Khối 7 (THCS)</option>
+                <option value="6">Khối 6 (THCS)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="reg-class">Lớp / Mục tiêu (không bắt buộc)</label>
+            <input type="text" id="reg-class" class="text-input" placeholder="VD: 12A1 · THPTQG / 11A2 / 10A5" />
+          </div>
+          <div class="form-field">
+            <label for="reg-username">Tên đăng nhập / SĐT</label>
+            <input type="text" id="reg-username" class="text-input" placeholder="Viết liền không dấu, VD: thinycute"
+              required />
+          </div>
+          <div class="form-field">
+            <label for="reg-password">Mật khẩu</label>
+            <input type="password" id="reg-password" class="text-input" minlength="4"
+              placeholder="Tối thiểu 4 chữ hoặc số" required />
+          </div>
+
+          <div class="reg-method-box">
+            <label class="reg-method-opt">
+              <input type="radio" name="reg-method" value="quiz" checked />
+              <span>
+                <strong>📝 Gói Đề ôn — <span class="price-inline" id="reg-price-quiz-label">2.000đ</span> / 1
+                  đề</strong>
+                <small>Chọn <strong>1 đề bất kỳ, vô hạn lượt mở lại vĩnh viễn</strong> (thêm đề/môn tiếp theo
+                  +2.000đ)</small>
+              </span>
+            </label>
+            <label class="reg-method-opt">
+              <input type="radio" name="reg-method" value="full" />
+              <span>
+                <strong>🚀 Gói Toàn hệ thống — <span class="price-inline" id="reg-price-full-label">15.000đ</span> / 2
+                  tuần</strong>
+                <small>Mở TẤT CẢ đề &amp; mọi môn + Tài liệu + Tải file Word/PPT/PDF/OCR + Đăng đề trong <strong>14
+                    ngày</strong></small>
+              </span>
+            </label>
+            <label class="reg-method-opt">
+              <input type="radio" name="reg-method" value="approval" />
+              <span>
+                <strong>🛡️ Gửi yêu cầu chờ Admin duyệt</strong>
+                <small>Phạm Hoàng xét duyệt và cấp gói trực tiếp cho bạn</small>
+              </span>
+            </label>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-lg" type="submit">Tạo tài khoản &amp; Tiếp tục →</button>
+        </form>
+
+        <!-- TAB: LICENSE CODE & GUEST KEY PURCHASE -->
+        <form class="auth-panel" id="auth-panel-code" autocomplete="off">
+          <h3>Mở khóa bằng mã kích hoạt</h3>
+          <p class="auth-desc">Nhập mã Admin cấp sau khi duyệt hoặc chuyển khoản (<strong
+              id="code-price-quiz-label">2.000đ</strong> đề ôn / <strong id="code-price-full-label">15.000đ</strong>
+            toàn hệ thống).</p>
+          <div class="form-field">
+            <label for="code-name">Tên hiển thị của bạn</label>
+            <input type="text" id="code-name" class="text-input" placeholder="VD: Huỳnh Thị Ny" required />
+          </div>
+          <div class="form-field">
+            <label for="code-input">Mã kích hoạt</label>
+            <input type="text" id="code-input" class="text-input code-input-upper" placeholder="VD: HOANG-2K-VIP"
+              required />
+          </div>
+          <button class="btn btn-emerald btn-block btn-lg" type="submit">🔓 Kích hoạt &amp; Vào học ngay</button>
+          <div class="auth-demo-hint">
+            Mã mẫu test thử: <code>HOANG-2K</code> (gói Đề ôn) · <code>HOANG-15K</code> (gói Toàn hệ thống).
+          </div>
+
+          <div class="guest-key-box" style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--border);">
+            <strong style="display:block;font-size:0.88rem;margin-bottom:4px;">🔑 Mua bộ đề bằng mã Key (không cần tài
+              khoản)</strong>
+            <small style="display:block;color:var(--text-muted);margin-bottom:8px;">Nhập họ tên &amp; mã Key bộ đề →
+              kiểm tra giá → quét QR SePay → nhận Mã truy cập làm bài ngay.</small>
+            <div class="form-row-2">
+              <input type="text" id="guest-key-name" class="text-input" placeholder="Họ tên của bạn" />
+              <input type="text" id="guest-key-code" class="text-input code-input-upper"
+                placeholder="Mã Key đề (VD: KEY-TOAN12)" />
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button class="btn btn-soft btn-sm" id="btn-guest-key-lookup" type="button" style="flex:1;">🔍 Kiểm tra
+                Key &amp; Mua đề</button>
+              <button class="btn btn-ghost btn-sm" id="btn-guest-access-open" type="button">Đã có mã truy cập?</button>
+            </div>
+            <div id="guest-key-result" hidden style="margin-top:10px;"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Animated Ocean Wave at bottom of Gate -->
+    <svg class="gate-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,44 C260,104 460,8 760,64 C1040,114 1240,22 1440,56 L1440,120 L0,120 Z"
+        fill="rgba(255,255,255,0.14)" />
+      <path d="M0,74 C300,24 540,116 840,68 C1100,26 1280,96 1440,70 L1440,120 L0,120 Z"
+        fill="rgba(255,255,255,0.22)" />
+    </svg>
+  </div>
+
+  <!-- ==================== MAIN AUTHENTICATED APP SHELL ==================== -->
+  <div class="app-shell" id="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <button class="brand" id="btn-brand-home" type="button" aria-label="Về trang chủ OceanStudy">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5L13.7 6.8L18 8.5L13.7 10.2L12 14.5L10.3 10.2L6 8.5L10.3 6.8L12 2.5Z" fill="currentColor"
+                opacity="0.96" />
+              <path d="M3 16.5C5.2 14.7 7.4 14.7 9.6 16.5C11.8 18.3 14 18.3 16.2 16.5C18.4 14.7 20 14.7 21 15.6"
+                stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+              <path d="M4.5 20.2C6.4 18.9 8.3 18.9 10.2 20.2C12.1 21.5 14 21.5 15.9 20.2C17.6 19 19 19 19.8 19.6"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>OceanStudy</strong>
+            <small>Smart EdTech Platform</small>
+          </span>
+        </button>
+
+        <nav class="nav-links" aria-label="Điều hướng chính">
+          <button class="nav-btn active" data-view="home" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z" />
+            </svg>
+            <span>Trang chủ</span>
+          </button>
+          <button class="nav-btn" data-view="docs" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span>Tài liệu</span>
+          </button>
+          <button class="nav-btn" data-view="studio" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>Tự tạo đề</span>
+          </button>
+          <button class="nav-btn" data-view="vault" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M3 10h18" />
+              <path d="M9 14h6" />
+            </svg>
+            <span>Kho cá nhân</span>
+          </button>
+          <button class="nav-btn" data-view="review" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span>Câu sai</span>
+            <span class="nav-badge" id="nav-wrong-badge" hidden>0</span>
+          </button>
+          <button class="nav-btn" data-view="history" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3v5h5" />
+              <path d="M3.05 13A9 9 0 1 0 6 5.3L3 8" />
+              <path d="M12 7v5l4 2" />
+            </svg>
+            <span>Lịch sử</span>
+          </button>
+          <button class="nav-btn" data-view="guide" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span>Hướng dẫn</span>
+          </button>
+          <button class="nav-btn nav-btn-admin" data-view="admin" id="nav-admin-btn" type="button" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>Admin</span>
+            <span class="nav-badge nav-badge-amber" id="nav-pending-badge" hidden>0</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="score-pill" title="Tổng điểm tích lũy">
+            <span>⭐</span>
+            <span id="header-points">0</span>
+            <small>đ</small>
+          </div>
+          <button class="icon-btn" id="btn-notif-toggle" type="button" title="Bật / tắt thông báo"
+            aria-label="Thông báo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="btn-sound-toggle" type="button" title="Bật / tắt âm thanh" aria-label="Âm thanh">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="btn-customizer-open" type="button" title="Tùy chỉnh màu sắc &amp; giao diện"
+            aria-label="Tùy chỉnh màu sắc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+              <path
+                d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="btn-theme-toggle" type="button" title="Đổi giao diện sáng / tối / tự động"
+            aria-label="Giao diện">
+            <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden>
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+          <button class="user-chip" id="btn-user-menu" type="button" title="Đăng xuất / Đổi tài khoản">
+            <span class="user-avatar" id="header-avatar">H</span>
+            <span class="user-chip-name" id="header-user-name">Bạn học</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+      <!-- ==================== VIEW 1: HOME ==================== -->
+      <section class="view active" id="view-home" aria-label="Trang chủ">
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="hero-chip-row">
+              <span class="greeting-chip" id="greeting-chip">☀️ Chào buổi sáng</span>
+              <span class="role-chip" id="user-role-chip">Học viên đã duyệt</span>
+              <button class="edit-name-btn" id="btn-edit-name" type="button" title="Đổi tên hiển thị">
+                <span id="student-name-display">Bạn học</span>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+                </svg>
+              </button>
+            </div>
+            <h1 class="hero-title">Chào <span id="hero-name-inline">bạn</span>, hôm nay cùng chinh phục thêm một đỉnh
+              cao mới nhé!</h1>
+            <p class="hero-quote" id="daily-quote">“Mỗi lỗi sai hôm nay là một viên gạch xây nên điểm 10 ngày mai.”</p>
+
+            <div class="hero-wish-box">
+              <div class="wish-icon" aria-hidden="true">✨</div>
+              <div>
+                <div class="wish-label">Lời chúc hôm nay dành riêng cho bạn</div>
+                <p class="wish-text" id="daily-wish">Chúc bạn luôn bình tĩnh, sáng suốt và tràn đầy năng lượng trên hành
+                  trình học tập!</p>
+              </div>
+              <button class="wish-refresh-btn" id="btn-new-wish" type="button" title="Đổi lời chúc khác"
+                aria-label="Đổi lời chúc">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="23 4 23 10 17 10" />
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="hero-cta-row">
+              <button class="btn btn-primary btn-lg" id="btn-hero-math" type="button">
+                🎯 Khám phá kho bộ đề
+              </button>
+              <button class="btn btn-soft btn-lg" id="btn-hero-upload" type="button">
+                📤 Đăng đề &amp; Thêm tài liệu
+              </button>
+              <button class="btn btn-soft btn-lg" id="btn-hero-share" type="button">
+                🎁 Chia sẻ bạn bè (-20%)
+              </button>
+              <button class="btn btn-soft btn-lg" id="btn-hero-admin" type="button" hidden>
+                🛡️ Quản trị &amp; Duyệt 2k
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="stats-grid">
+              <div class="stat-tile">
+                <div class="stat-tile-icon">🏆</div>
+                <div class="stat-tile-val" id="stat-total-points">0</div>
+                <div class="stat-tile-lbl">Tổng điểm XP</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-icon">🔥</div>
+                <div class="stat-tile-val"><span id="stat-streak">0</span> ngày</div>
+                <div class="stat-tile-lbl">Chuỗi học tập</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-icon">📚</div>
+                <div class="stat-tile-val" id="stat-completed">0</div>
+                <div class="stat-tile-lbl">Bài hoàn thành</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-icon">🎯</div>
+                <div class="stat-tile-val"><span id="stat-accuracy">0</span>%</div>
+                <div class="stat-tile-lbl">Độ chính xác</div>
+              </div>
+            </div>
+
+            <div class="daily-goal-card">
+              <div class="daily-goal-head">
+                <span>Mục tiêu học hôm nay</span>
+                <strong id="daily-goal-text">0 / 10 câu</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="daily-goal-bar" style="width: 0%"></div>
+              </div>
+              <small id="daily-goal-hint">Làm thêm 10 câu nữa để hoàn thành mục tiêu hôm nay nhé! 💪</small>
+            </div>
+          </div>
+
+          <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,56 C220,108 420,12 720,62 C1020,112 1220,24 1440,58 L1440,120 L0,120 Z"
+              fill="rgba(255,255,255,0.14)" />
+            <path d="M0,78 C280,28 520,118 820,70 C1080,28 1280,96 1440,74 L1440,120 L0,120 Z"
+              fill="rgba(255,255,255,0.22)" />
+          </svg>
+        </div>
+
+        <!-- System Announcement Banner (Admin controlled) -->
+        <div class="alert-banner alert-ocean" id="system-announce-banner" hidden style="margin-bottom:14px;">
+          <div class="alert-banner-left">
+            <span class="alert-banner-icon">📢</span>
+            <div>
+              <strong>Thông báo từ OceanStudy</strong>
+              <p id="system-announce-text"></p>
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btn-dismiss-announce" type="button">Ẩn</button>
+        </div>
+
+        <!-- Demo / Upgrade Notice Banner -->
+        <div class="alert-banner alert-ocean" id="home-demo-banner" hidden>
+          <div class="alert-banner-left">
+            <span class="alert-banner-icon" id="banner-icon">🔓</span>
+            <div>
+              <strong id="banner-title">Bạn đang ở chế độ Xem thử miễn phí</strong>
+              <p id="banner-desc">Gói <strong>Đề ôn có sẵn: 2.000đ</strong> · Gói <strong>Toàn hệ thống:
+                  15.000đ</strong> (đọc tài liệu, tải file Word/PPT/PDF/OCR &amp; đăng đề).</p>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btn-demo-unlock" type="button">Nâng cấp / Mở khóa</button>
+        </div>
+
+        <!-- Wrong Review Banner -->
+        <div class="alert-banner" id="home-wrong-banner" hidden>
+          <div class="alert-banner-left">
+            <span class="alert-banner-icon">💡</span>
+            <div>
+              <strong>Bạn có <span id="home-wrong-count">0</span> câu sai cần ôn lại</strong>
+              <p>Ôn ngay để biến lỗi sai hôm nay thành điểm chắc chắn ngày mai!</p>
+            </div>
+          </div>
+          <button class="btn btn-amber" id="btn-home-review-wrong" type="button">Ôn lại ngay</button>
+        </div>
+
+        <!-- Grade Selector Bar (THCS 6-9 & THPT 10-12) -->
+        <div class="grade-switch-bar" id="home-grade-bar">
+          <div class="grade-switch-label">🎓 Cấp học &amp; Khối lớp:</div>
+          <div class="grade-pills" id="home-grade-pills">
+            <button class="grade-pill active" data-grade="all" type="button">Tất cả <span class="gp-count"
+                id="gc-all">0</span></button>
+            <button class="grade-pill" data-grade="thcs" type="button">THCS (6-9)</button>
+            <button class="grade-pill" data-grade="thpt" type="button">THPT (10-12)</button>
+            <button class="grade-pill" data-grade="6" type="button">Lớp 6 <span class="gp-count"
+                id="gc-6">0</span></button>
+            <button class="grade-pill" data-grade="7" type="button">Lớp 7 <span class="gp-count"
+                id="gc-7">0</span></button>
+            <button class="grade-pill" data-grade="8" type="button">Lớp 8 <span class="gp-count"
+                id="gc-8">0</span></button>
+            <button class="grade-pill" data-grade="9" type="button">Lớp 9 <span class="gp-count"
+                id="gc-9">0</span></button>
+            <button class="grade-pill" data-grade="10" type="button">Lớp 10 <span class="gp-count"
+                id="gc-10">0</span></button>
+            <button class="grade-pill" data-grade="11" type="button">Lớp 11 <span class="gp-count"
+                id="gc-11">0</span></button>
+            <button class="grade-pill" data-grade="12" type="button">Lớp 12 <span class="gp-count"
+                id="gc-12">0</span></button>
+          </div>
+        </div>
+
+        <!-- Subject Discovery + Search Bar -->
+        <div class="subject-browser-card" id="home-subject-bar">
+          <div class="subject-browser-head">
+            <div class="grade-switch-label">📚 Môn học cần thiết <small id="home-subject-hint"
+                style="font-weight:600;color:var(--text-subtle);margin-left:4px;">(gõ tên môn nếu không thấy)</small>
+            </div>
+            <div class="search-box subject-search-box">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="text" id="subject-search" placeholder="Tìm môn học (Toán, Văn, Anh, Lý, Hóa, Sử, Địa...)" />
+            </div>
+          </div>
+          <div class="subject-chips-wrap" id="home-subject-pills"></div>
+        </div>
+
+        <!-- Library Header -->
+        <div id="result-review-topics" class="alert-banner alert-ocean" hidden style="margin-bottom:16px;">
+          <div class="alert-banner-left">
+            <span class="alert-banner-icon">🎯</span>
+            <div>
+              <strong>Chủ đề cần ôn tập thêm</strong>
+              <p id="result-topics-text"></p>
+            </div>
+          </div>
+          <button class="btn btn-amber btn-sm" id="btn-create-review-deck-res" type="button">📝 Tạo đề ôn tập từ câu
+            sai</button>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Thư viện bộ đề trắc nghiệm <span id="home-grade-heading"></span></h2>
+            <p class="section-sub" id="home-tier-rule-note">Gói <strong>2.000đ</strong> = <strong>1 đề vô hạn lượt mở
+                lại vĩnh viễn</strong> (mở thêm đề/môn +2.000đ) · Gói <strong>15.000đ</strong> = <strong>toàn hệ thống
+                trong 2 tuần (14 ngày)</strong>!</p>
+          </div>
+          <div class="section-controls">
+            <button class="btn btn-soft btn-sm" id="btn-open-ai-img-search" type="button"
+              title="Tìm bộ đề tương tự bằng ảnh (Gói 15K)">📸 Tìm đề bằng ảnh (AI)</button>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="text" id="deck-search" placeholder="Tìm tên đề, chủ đề..." />
+            </div>
+            <select id="deck-type-filter" class="select-input" aria-label="Dạng đề">
+              <option value="all">Mọi dạng đề</option>
+              <option value="mcq">Trắc nghiệm ABCD</option>
+              <option value="tf">Đúng / Sai</option>
+              <option value="short">Trả lời ngắn</option>
+              <option value="mixed">Đề kết hợp</option>
+            </select>
+            <select id="deck-count-filter" class="select-input" aria-label="Số câu">
+              <option value="all">Mọi số câu</option>
+              <option value="short">≤ 10 câu</option>
+              <option value="medium">11 – 25 câu</option>
+              <option value="long">&gt; 25 câu</option>
+            </select>
+            <div class="filter-pills" id="deck-filters">
+              <button class="filter-pill active" data-filter="all" type="button">Tất cả</button>
+              <button class="filter-pill" data-filter="unlocked" type="button">Đã mở</button>
+              <button class="filter-pill" data-filter="custom" type="button">Mới đăng</button>
+              <button class="filter-pill" data-filter="sample" type="button">Đề mẫu</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="decks-grid" id="decks-grid"></div>
+      </section>
+
+      <!-- ==================== VIEW 2: STUDY DOCUMENTS LIBRARY ==================== -->
+      <section class="view" id="view-docs" aria-label="Thư viện tài liệu học tập">
+        <div class="page-head">
+          <div>
+            <span class="page-kicker">Kho tài liệu tự động</span>
+            <h1 class="page-title">Tài liệu học tập &amp; Thẻ công thức</h1>
+            <p class="page-sub">Mỗi khi bạn tải file Word, PowerPoint, Excel, PDF hay ảnh lên ở mục <strong>Đăng đề
+                &amp; File</strong>, hệ thống tự động phân loại môn học và lưu vào đây để ôn lại bất cứ lúc nào.</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-primary" id="btn-docs-go-upload" type="button">+ Thêm tài liệu mới</button>
+          </div>
+        </div>
+
+        <div class="grade-switch-bar" id="doc-grade-bar" style="margin-bottom:14px;">
+          <div class="grade-switch-label">🎓 Lọc tài liệu theo khối:</div>
+          <div class="grade-pills" id="doc-grade-pills">
+            <button class="grade-pill active" data-dgrade="all" type="button">Tất cả khối</button>
+            <button class="grade-pill" data-dgrade="6" type="button">Lớp 6</button>
+            <button class="grade-pill" data-dgrade="7" type="button">Lớp 7</button>
+            <button class="grade-pill" data-dgrade="8" type="button">Lớp 8</button>
+            <button class="grade-pill" data-dgrade="9" type="button">Lớp 9</button>
+            <button class="grade-pill" data-dgrade="10" type="button">Lớp 10</button>
+            <button class="grade-pill" data-dgrade="11" type="button">Lớp 11</button>
+            <button class="grade-pill" data-dgrade="12" type="button">Lớp 12</button>
+          </div>
+        </div>
+
+        <div class="section-controls" style="margin-bottom:20px;">
+          <div class="search-box" style="flex:1;max-width:340px;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="doc-search" placeholder="Tìm tài liệu, công thức..." style="width:100%;" />
+          </div>
+          <div class="filter-pills" id="doc-filters">
+            <button class="filter-pill active" data-dfilter="all" type="button">Tất cả</button>
+            <button class="filter-pill" data-dfilter="Toán" type="button">Toán</button>
+            <button class="filter-pill" data-dfilter="Ngữ văn" type="button">Ngữ văn</button>
+            <button class="filter-pill" data-dfilter="Tiếng Anh" type="button">Tiếng Anh</button>
+            <button class="filter-pill" data-dfilter="uploaded" type="button">Tự động thêm</button>
+          </div>
+        </div>
+
+        <div class="docs-grid" id="docs-grid"></div>
+      </section>
+
+      <!-- ==================== VIEW 2B: PERSONAL DECK VAULT ==================== -->
+      <section class="view" id="view-vault" aria-label="Kho đề cá nhân">
+        <div class="page-head">
+          <div>
+            <span class="page-kicker">Không gian lưu trữ riêng tư</span>
+            <h1 class="page-title">🗂️ Kho đề cá nhân của tôi</h1>
+            <p class="page-sub">Đề cá nhân mặc định <strong>riêng tư</strong> — chỉ bạn (và Admin khi hỗ trợ) xem được.
+              Tự tạo đề, tải tài liệu, chỉnh sửa, sao chép và làm lại nhiều lần.</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-primary" id="btn-vault-create" type="button">+ Tạo đề cá nhân mới</button>
+          </div>
+        </div>
+
+        <div class="section-controls" style="margin-bottom:18px;">
+          <div class="search-box" style="flex:1;max-width:340px;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="vault-search" placeholder="Tìm trong kho cá nhân..." style="width:100%;" />
+          </div>
+          <select id="vault-grade-filter" class="select-input" aria-label="Lọc theo lớp">
+            <option value="all">Tất cả lớp</option>
+            <option value="6">Lớp 6</option>
+            <option value="7">Lớp 7</option>
+            <option value="8">Lớp 8</option>
+            <option value="9">Lớp 9</option>
+            <option value="10">Lớp 10</option>
+            <option value="11">Lớp 11</option>
+            <option value="12">Lớp 12</option>
+          </select>
+        </div>
+
+        <div class="decks-grid" id="vault-decks-grid"></div>
+      </section>
+
+      <!-- ==================== VIEW 3: UPLOAD / AUTO-DOCS & QUIZ STUDIO ==================== -->
+      <section class="view" id="view-studio" aria-label="Đăng đề trắc nghiệm mới và thêm tài liệu">
+        <!-- Restricted Upgrade Gate for 2k / Demo users -->
+        <div class="lock-feature-card" id="studio-lock-card" hidden>
+          <div class="lock-icon">🔒</div>
+          <h2>Tính năng thuộc Gói Toàn Hệ Thống (<span id="studio-lock-price">15.000đ</span>)</h2>
+          <p>Tài khoản hiện tại của bạn được quyền luyện đề trắc nghiệm có sẵn. Nâng cấp lên <strong>Gói Toàn Hệ
+              Thống</strong> để mở khóa đầy đủ công cụ tải file Word/PowerPoint/Excel/PDF, quét OCR ảnh, tự động thêm
+            tài liệu và đăng đề riêng!</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
+            <button class="btn btn-primary btn-lg" id="btn-studio-upgrade" type="button">🚀 Nâng cấp Gói 15.000đ
+              (VietQR)</button>
+            <button class="btn btn-soft btn-lg" id="btn-studio-back-home" type="button">← Quay lại luyện đề</button>
+          </div>
+        </div>
+        <div id="studio-inner-wrap">
+          <div class="page-head">
+            <div>
+              <span class="page-kicker">Trung tâm đăng bài &amp; tài liệu thông minh</span>
+              <h1 class="page-title">Đăng bài trắc nghiệm mới &amp; Tự động thêm tài liệu</h1>
+              <p class="page-sub">Kéo thả <strong>Word (.docx), PowerPoint (.pptx), Excel (.xlsx/.xls), PDF, CSV, TXT,
+                  JSON, HTML, RTF, ODT</strong> hoặc <strong>ảnh đề thi</strong>. Hệ thống tự phân loại môn học, lưu tài
+                liệu và tách câu hỏi trắc nghiệm!</p>
+            </div>
+            <div class="page-head-actions">
+              <button class="btn btn-soft" id="btn-load-sample-studio" type="button">✨ Nạp ví dụ mẫu</button>
+              <button class="btn btn-ghost" id="btn-reset-studio" type="button">Làm mới</button>
+            </div>
+          </div>
+
+          <div class="studio-tabs" role="tablist">
+            <button class="studio-tab active" data-studio-tab="file" type="button">📂 Thêm file (Word, PPT, Excel,
+              PDF...)</button>
+            <button class="studio-tab" data-studio-tab="image" type="button">📸 Thêm ảnh (OCR / Gắn ảnh)</button>
+            <button class="studio-tab" data-studio-tab="paste" type="button">📝 Dán văn bản / Tự soạn</button>
+          </div>
+
+          <!-- PANEL: FILE -->
+          <div class="studio-panel active" id="panel-file">
+            <div class="dropzone" id="file-dropzone">
+              <input type="file" id="quiz-file-input"
+                accept=".txt,.md,.csv,.json,.html,.htm,.rtf,.odt,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.pdf,image/*" multiple
+                hidden />
+              <div class="dropzone-icon">📂</div>
+              <h3>Kéo thả một hoặc nhiều file tài liệu / ảnh vào đây</h3>
+              <p>Tự động <strong>thêm vào kho Tài liệu học tập</strong> (phân loại môn theo tên &amp; nội dung),
+                <strong>trích ảnh từ slide/Word</strong> và <strong>tách câu hỏi trắc nghiệm</strong>.</p>
+              <div class="format-chips">
+                <span class="fmt-chip fmt-word">W Word (.DOCX)</span>
+                <span class="fmt-chip fmt-ppt">P PowerPoint (.PPTX)</span>
+                <span class="fmt-chip fmt-excel">X Excel (.XLSX/.XLS)</span>
+                <span class="fmt-chip fmt-pdf">PDF</span>
+                <span class="fmt-chip fmt-data">CSV · JSON</span>
+                <span class="fmt-chip fmt-text">TXT · MD · RTF · ODT · HTML</span>
+                <span class="fmt-chip fmt-img">Ảnh PNG/JPG/WEBP</span>
+              </div>
+              <label class="switch-label" style="justify-content:center;margin-bottom:14px;">
+                <input type="checkbox" id="toggle-auto-save-doc" checked />
+                <span>Tự động lưu bản tóm tắt vào <strong>Kho Tài liệu học tập</strong> khi tải file lên</span>
+              </label>
+              <div class="dropzone-btns">
+                <button class="btn btn-primary" id="btn-pick-file" type="button">Chọn file từ máy (nhiều file
+                  được)</button>
+                <button class="btn btn-soft" id="btn-clear-file-list" type="button" hidden>Xóa danh sách</button>
+              </div>
+              <small class="dropzone-note">Lưu ý: File <code>.doc</code> / <code>.ppt</code> đời cũ vui lòng mở bằng
+                Word/PowerPoint → <strong>Save As → .docx / .pptx</strong> để đọc chuẩn 100%.</small>
+            </div>
+
+            <div class="file-results-list" id="file-results-list" hidden></div>
+
+            <div class="extracted-editor file-extracted-card" id="file-extracted-wrap" hidden>
+              <div class="extracted-head">
+                <label for="file-raw-text">
+                  <strong>Nội dung đã trích xuất</strong>
+                  <span id="file-raw-label" class="extracted-sub-label"></span>
+                </label>
+                <div class="extracted-actions">
+                  <button class="btn btn-emerald btn-sm" id="btn-save-extracted-doc" type="button">📚 Lưu thành tài
+                    liệu</button>
+                  <button class="btn btn-soft btn-sm" id="btn-file-notes-to-q" type="button">📝 Tách theo đoạn /
+                    slide</button>
+                  <button class="btn btn-primary btn-sm" id="btn-file-reparse" type="button">⚡ Phân tích trắc
+                    nghiệm</button>
+                </div>
+              </div>
+              <textarea id="file-raw-text" class="code-textarea" rows="8"
+                placeholder="Nội dung đọc từ file sẽ hiển thị ở đây..."></textarea>
+            </div>
+
+            <div class="template-box">
+              <div class="template-head">
+                <strong>Tải file mẫu chuẩn để tạo đề siêu nhanh</strong>
+                <div class="template-btns">
+                  <button class="btn btn-ghost btn-sm" data-download-template="txt" type="button">⬇ Mẫu .TXT</button>
+                  <button class="btn btn-ghost btn-sm" data-download-template="csv" type="button">⬇ Mẫu .CSV</button>
+                  <button class="btn btn-ghost btn-sm" data-download-template="json" type="button">⬇ Mẫu .JSON</button>
+                </div>
+              </div>
+              <pre class="format-example">Câu 1: Đạo hàm của hàm số $y = x^3 - 3x$ là:
+*A. $y' = 3x^2 - 3$
+B. $y' = 3x^2 + 3$
+C. $y' = x^2 - 3$
+D. $y' = 3x - 3$
+Giải thích: Áp dụng $(x^n)' = n x^{n-1}$.
+
+Câu 2: Thủ đô của Việt Nam là gì?
+A. Đà Nẵng   B. Hà Nội   C. Huế   D. Cần Thơ
+Đáp án: B</pre>
+            </div>
+          </div>
+
+          <!-- PANEL: IMAGE -->
+          <div class="studio-panel" id="panel-image">
+            <div class="dropzone" id="image-dropzone">
+              <input type="file" id="image-file-input" accept="image/*" multiple hidden />
+              <div class="dropzone-icon">📸</div>
+              <h3>Kéo thả ảnh đề thi, chọn file hoặc dán ảnh chụp màn hình (Ctrl + V)</h3>
+              <p>Quét chữ tự động bằng <strong>OCR Tiếng Việt &amp; Anh</strong> hoặc gắn trực tiếp ảnh đồ thị, hình
+                học, bảng số liệu vào từng câu hỏi.</p>
+              <div class="dropzone-btns">
+                <button class="btn btn-primary" id="btn-pick-image" type="button">Chọn ảnh từ máy</button>
+                <button class="btn btn-soft" id="btn-paste-hint" type="button">Dán nhanh: Ctrl + V</button>
+              </div>
+            </div>
+
+            <div class="image-workspace" id="image-workspace" hidden>
+              <div class="image-workspace-head">
+                <div>
+                  <h3>Kho ảnh đã tải (<span id="uploaded-img-count">0</span>)</h3>
+                  <p>Chọn quét OCR hoặc gắn ảnh trực tiếp thành câu hỏi minh họa.</p>
+                </div>
+                <div class="image-workspace-actions">
+                  <select id="ocr-lang" class="select-input" aria-label="Ngôn ngữ OCR">
+                    <option value="vie+eng">Tiếng Việt + Anh</option>
+                    <option value="vie">Tiếng Việt</option>
+                    <option value="eng">Tiếng Anh</option>
+                  </select>
+                  <button class="btn btn-primary" id="btn-ocr-all" type="button">🔍 Quét OCR tất cả</button>
+                  <button class="btn btn-emerald" id="btn-attach-all" type="button">🖼️ Tạo câu kèm ảnh</button>
+                </div>
+              </div>
+              <div class="ocr-progress-box" id="ocr-progress-box" hidden>
+                <div class="ocr-progress-head">
+                  <span id="ocr-status-text">Đang chuẩn bị...</span>
+                  <strong id="ocr-percent-text">0%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="ocr-progress-bar" style="width:0%"></div>
+                </div>
+              </div>
+              <div class="uploaded-thumbs-grid" id="uploaded-thumbs-grid"></div>
+              <div class="extracted-editor" id="ocr-text-wrap" hidden>
+                <div class="extracted-head">
+                  <label for="ocr-raw-text"><strong>Văn bản đã quét từ ảnh</strong></label>
+                  <div class="extracted-actions">
+                    <button class="btn btn-emerald btn-sm" id="btn-ocr-save-doc" type="button">📚 Lưu thành tài
+                      liệu</button>
+                    <button class="btn btn-primary btn-sm" id="btn-parse-ocr-text" type="button">⚡ Chuyển thành câu
+                      hỏi</button>
+                  </div>
+                </div>
+                <textarea id="ocr-raw-text" class="code-textarea" rows="8"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL: PASTE -->
+          <div class="studio-panel" id="panel-paste">
+            <div class="paste-card">
+              <div class="paste-head">
+                <label for="paste-raw-text"><strong>Dán danh sách câu hỏi vào đây</strong></label>
+                <button class="btn btn-soft btn-sm" id="btn-fill-paste-example" type="button">Chèn mẫu</button>
+              </div>
+              <textarea id="paste-raw-text" class="code-textarea" rows="9"
+                placeholder="Câu 1: ...&#10;*A. ...&#10;B. ...&#10;C. ...&#10;D. ...&#10;Giải thích: ..."></textarea>
+              <div class="paste-footer">
+                <small>Hỗ trợ đánh dấu đáp án đúng bằng <code>*A.</code>, <code>✓</code>, <code>(đúng)</code> hoặc
+                  <code>Đáp án: B</code> và công thức <code>$x^2$</code>.</small>
+                <button class="btn btn-primary" id="btn-parse-paste" type="button">⚡ Phân tích câu hỏi</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- DECK BUILDER -->
+          <div class="builder-card" id="builder-card">
+            <div class="builder-meta-grid">
+              <div class="form-field form-span-2">
+                <label for="deck-title-input">Tên bài trắc nghiệm mới</label>
+                <input type="text" id="deck-title-input" class="text-input"
+                  placeholder="VD: Đề kiểm tra 15 phút Hàm số & Oxyz" />
+              </div>
+              <div class="form-field">
+                <label for="deck-grade-select">Khối lớp đăng tải</label>
+                <select id="deck-grade-select" class="text-input">
+                  <option value="12" selected>Lớp 12 (THPT)</option>
+                  <option value="11">Lớp 11 (THPT)</option>
+                  <option value="10">Lớp 10 (THPT)</option>
+                  <option value="9">Lớp 9 (THCS)</option>
+                  <option value="8">Lớp 8 (THCS)</option>
+                  <option value="7">Lớp 7 (THCS)</option>
+                  <option value="6">Lớp 6 (THCS)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="deck-subject-select">Môn học theo khối</label>
+                <select id="deck-subject-select" class="text-input"></select>
+                <input type="text" id="deck-subject-input" class="text-input" placeholder="Nhập tên môn khác..." hidden
+                  style="margin-top:6px;" />
+              </div>
+              <div class="form-field">
+                <label for="deck-tier-select">Quyền truy cập gói</label>
+                <select id="deck-tier-select" class="text-input">
+                  <option value="quiz" selected>2k (mở lẻ 1 đề) &amp; 15k</option>
+                  <option value="full">Chỉ Gói 15k (Toàn HT)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="deck-time-input">Thời gian (phút, 0 = tự do)</label>
+                <input type="number" id="deck-time-input" class="text-input" min="0" max="180" value="0" />
+              </div>
+              <div class="form-field">
+                <label for="deck-ai-mode">Chế độ xử lý tài liệu</label>
+                <select id="deck-ai-mode" class="text-input">
+                  <option value="raw" selected>Giữ nguyên nội dung gốc</option>
+                  <option value="normalize">Chuẩn hóa chính tả &amp; định dạng</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="deck-visibility-select">Nơi lưu bộ đề</label>
+                <select id="deck-visibility-select" class="text-input">
+                  <option value="private">🔒 Kho đề cá nhân (riêng tư)</option>
+                  <option value="public">🌐 Thư viện chung (công khai)</option>
+                </select>
+              </div>
+              <div class="form-field" id="deck-price-wrap">
+                <label for="deck-custom-price">Giá riêng bộ đề (VNĐ, 0 = mặc định)</label>
+                <input type="number" id="deck-custom-price" class="text-input" min="0" step="1000" value="0" />
+              </div>
+            </div>
+
+            <div class="builder-list-head">
+              <h3>Danh sách câu hỏi (<span id="draft-count">0</span>)</h3>
+              <div class="builder-list-actions">
+                <button class="btn btn-soft btn-sm" id="btn-add-blank-q" type="button">+ Câu ABCD</button>
+                <button class="btn btn-soft btn-sm" id="btn-add-tf-q" type="button">+ Câu Đúng/Sai</button>
+                <button class="btn btn-soft btn-sm" id="btn-add-short-q" type="button">+ Trả lời ngắn</button>
+                <button class="btn btn-ghost btn-sm" id="btn-export-draft" type="button">Xuất JSON</button>
+              </div>
+            </div>
+
+            <div class="draft-questions-list" id="draft-questions-list"></div>
+
+            <div class="builder-save-bar">
+              <div class="builder-save-hint">Hỗ trợ đủ 3 dạng: <strong>ABCD</strong>, <strong>Đúng/Sai 4 ý</strong>,
+                <strong>Trả lời ngắn</strong> + tự đánh dấu câu thiếu đáp án!</div>
+              <div class="builder-save-btns">
+                <button class="btn btn-soft" id="btn-save-vault" type="button">🔒 Lưu vào Kho cá nhân</button>
+                <button class="btn btn-soft" id="btn-save-deck" type="button">💾 Xuất bản lên thư viện</button>
+                <button class="btn btn-primary btn-lg" id="btn-save-and-start" type="button">🚀 Lưu &amp; Làm thử
+                  ngay</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: QUIZ RUNNER ==================== -->
+      <section class="view" id="view-quiz" aria-label="Phòng làm bài">
+        <div class="quiz-shell">
+          <div class="quiz-topbar">
+            <button class="btn btn-ghost btn-sm" id="btn-exit-quiz" type="button">← Thoát bài</button>
+            <div class="quiz-meta">
+              <strong id="quiz-title-display">Tên bộ đề</strong>
+              <span id="quiz-progress-label">Câu 1 / 10</span>
+            </div>
+            <div class="quiz-pills">
+              <div class="quiz-pill pill-timer" id="quiz-timer-pill"><span>⏱</span><span id="quiz-timer">00:00</span>
+              </div>
+              <div class="quiz-pill pill-score"><span>⭐</span><span id="quiz-live-score">0</span></div>
+              <div class="quiz-pill pill-streak" id="quiz-streak-pill" hidden><span>🔥</span><span>x<span
+                    id="quiz-live-streak">0</span></span></div>
+            </div>
+          </div>
+
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%"></div>
+          </div>
+
+          <div class="quiz-mode-bar">
+            <label class="switch-label">
+              <input type="checkbox" id="toggle-instant-feedback" checked />
+              <span>Hiện đáp án đúng/sai &amp; lời động viên ngay khi chọn</span>
+            </label>
+            <span class="keyboard-hint">Phím tắt: <code>1–4</code> / <code>A–D</code> chọn · <code>Enter</code> câu
+              tiếp</span>
+          </div>
+
+          <div class="quiz-layout">
+            <div class="question-card" id="question-card">
+              <div class="question-head-row">
+                <span class="q-badge" id="q-index-badge">Câu 1</span>
+                <span class="q-type-tag" id="q-type-tag" hidden></span>
+                <span class="q-level-tag" id="q-level-tag" hidden></span>
+                <span class="q-subject-tag" id="q-subject-tag">Kiến thức</span>
+                <span class="q-wrong-tag" id="q-prev-wrong-tag" hidden>Hay sai</span>
+              </div>
+              <div class="q-source-note" id="q-source-note" hidden></div>
+              <h2 class="question-text" id="question-text">Nội dung câu hỏi</h2>
+              <div class="question-svg-wrap" id="question-svg-wrap" hidden></div>
+              <div class="question-image-wrap" id="question-image-wrap" hidden>
+                <img id="question-image" src="" alt="Ảnh minh họa câu hỏi" />
+                <button class="zoom-hint-btn" id="btn-zoom-q-img" type="button">🔍 Phóng to</button>
+              </div>
+              <div class="options-grid" id="options-grid"></div>
+              <div class="tf-grid" id="tf-grid" hidden></div>
+              <div class="short-answer-box" id="short-answer-box" hidden></div>
+
+              <div class="feedback-banner" id="feedback-banner" hidden>
+                <div class="feedback-title-row">
+                  <span class="feedback-icon" id="feedback-icon">✅</span>
+                  <strong id="feedback-title">Chính xác!</strong>
+                </div>
+                <p class="feedback-wish" id="feedback-wish">Tuyệt vời lắm!</p>
+                <div class="feedback-trap" id="feedback-trap" hidden>
+                  <strong>⚠️ Bẫy thường gặp:</strong> <span id="feedback-trap-text"></span>
+                </div>
+                <div class="feedback-explanation" id="feedback-explanation" hidden>
+                  <strong>💡 Giải thích chi tiết:</strong> <span id="feedback-explanation-text"></span>
+                </div>
+              </div>
+
+              <div class="question-footer">
+                <button class="btn btn-ghost" id="btn-prev-q" type="button">← Câu trước</button>
+                <div class="question-footer-right">
+                  <button class="btn btn-amber" id="btn-finish-early" type="button" hidden>Nộp bài</button>
+                  <button class="btn btn-primary" id="btn-next-q" type="button">Câu tiếp theo →</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="quiz-nav-panel">
+              <div class="nav-panel-title">Bảng câu hỏi</div>
+              <div class="nav-dots-grid" id="nav-dots-grid"></div>
+              <div class="nav-legend">
+                <span><i class="dot dot-correct"></i>Đúng</span>
+                <span><i class="dot dot-wrong"></i>Sai</span>
+                <span><i class="dot dot-answered"></i>Đã chọn</span>
+                <span><i class="dot dot-idle"></i>Chưa làm</span>
+              </div>
+              <button class="btn btn-emerald btn-block" id="btn-submit-quiz" type="button">Hoàn thành &amp; Chấm
+                điểm</button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: RESULTS ==================== -->
+      <section class="view" id="view-result" aria-label="Kết quả bài thi">
+        <div class="result-hero-card">
+          <div class="result-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="score-ring-bg" cx="60" cy="60" r="52" />
+              <circle class="score-ring-fill" id="result-ring-fill" cx="60" cy="60" r="52" />
+            </svg>
+            <div class="score-ring-center">
+              <strong id="result-score-10">0.0</strong>
+              <span>/ 10 điểm</span>
+            </div>
+          </div>
+
+          <div class="result-copy">
+            <span class="result-badge" id="result-badge">Hoàn thành</span>
+            <h1 class="result-title" id="result-title">Chúc mừng bạn đã hoàn thành!</h1>
+            <p class="result-wish" id="result-wish"></p>
+            <div class="result-stats-row">
+              <div class="r-stat"><strong id="res-correct">0</strong><span>Câu đúng</span></div>
+              <div class="r-stat r-stat-wrong"><strong id="res-wrong">0</strong><span>Câu sai</span></div>
+              <div class="r-stat"><strong id="res-points">+0</strong><span>Điểm XP</span></div>
+              <div class="r-stat"><strong id="res-time">00:00</strong><span>Thời gian</span></div>
+              <div class="r-stat"><strong id="res-streak">0</strong><span>Chuỗi đúng</span></div>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn-amber btn-lg" id="btn-retry-wrong" type="button" hidden>🔁 Làm lại câu sai</button>
+              <button class="btn btn-primary btn-lg" id="btn-retry-all" type="button">🔄 Làm lại toàn bộ</button>
+              <button class="btn btn-soft btn-lg" id="btn-result-home" type="button">← Về trang chủ</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="result-review-topics" class="alert-banner alert-ocean" hidden style="margin-bottom:16px;">
+          <div class="alert-banner-left">
+            <span class="alert-banner-icon">🎯</span>
+            <div>
+              <strong>Chủ đề cần ôn tập thêm</strong>
+              <p id="result-topics-text"></p>
+            </div>
+          </div>
+          <button class="btn btn-amber btn-sm" id="btn-create-review-deck-res" type="button">📝 Tạo đề ôn tập từ câu
+            sai</button>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Xem lại chi tiết từng câu</h2>
+            <p class="section-sub">Câu sai được đánh dấu đỏ san hô kèm đáp án đúng xanh ngọc, bẫy thường gặp và giải
+              thích</p>
+          </div>
+          <div class="filter-pills" id="result-filters">
+            <button class="filter-pill active" data-rfilter="all" type="button">Tất cả</button>
+            <button class="filter-pill" data-rfilter="wrong" type="button">Chỉ câu sai</button>
+            <button class="filter-pill" data-rfilter="correct" type="button">Chỉ câu đúng</button>
+          </div>
+        </div>
+        <div class="review-list" id="result-review-list"></div>
+      </section>
+
+      <!-- ==================== VIEW 6: WRONG BANK ==================== -->
+      <section class="view" id="view-review" aria-label="Sổ tay câu sai">
+        <div class="page-head">
+          <div>
+            <span class="page-kicker">Sổ tay khắc phục lỗi sai</span>
+            <h1 class="page-title">Các câu trả lời sai cần ôn lại</h1>
+            <p class="page-sub">Làm đúng lại để hệ thống tự động gỡ câu hỏi khỏi sổ tay nhé!</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-ghost" id="btn-clear-wrong-bank" type="button">Xóa danh sách</button>
+            <button class="btn btn-amber" id="btn-create-review-deck" type="button">📝 Tạo đề ôn tập từ câu sai</button>
+            <button class="btn btn-primary" id="btn-practice-wrong-bank" type="button">🚀 Luyện tập ngay</button>
+          </div>
+        </div>
+        <div id="wrong-bank-list" class="review-list"></div>
+      </section>
+
+      <!-- ==================== VIEW 7: HISTORY ==================== -->
+      <section class="view" id="view-history" aria-label="Lịch sử điểm số">
+        <div class="page-head">
+          <div>
+            <span class="page-kicker">Hành trình tiến bộ</span>
+            <h1 class="page-title">Lịch sử điểm số của bạn</h1>
+            <p class="page-sub">Theo dõi sự tiến bộ qua từng bài kiểm tra để luôn giữ động lực.</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-ghost" id="btn-clear-history" type="button">Xóa lịch sử</button>
+          </div>
+        </div>
+        <div class="history-summary-grid" id="history-summary-grid"></div>
+        <div class="history-list" id="history-list"></div>
+      </section>
+
+      <!-- ==================== VIEW 7B: USER GUIDE & HELP CENTER ==================== -->
+      <section class="view" id="view-guide" aria-label="Hướng dẫn sử dụng & Trung tâm hỗ trợ">
+        <div class="page-head">
+          <div>
+            <span class="page-kicker">Trung tâm hỗ trợ &amp; Cẩm nang</span>
+            <h1 class="page-title">📖 Hướng dẫn sử dụng OceanStudy</h1>
+            <p class="page-sub">Tóm tắt nhanh các bước làm bài, tự tạo đề bằng AI, quản lý kho cá nhân, thanh toán SePay
+              và quản trị hệ thống.</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-primary" id="btn-guide-open-chat" type="button">💬 Hỏi Admin / Hỗ trợ</button>
+          </div>
+        </div>
+
+        <div class="pricing-admin-grid" style="margin-bottom:18px;">
+          <div class="pricing-box">
+            <h4>1️⃣ Bắt đầu &amp; Đăng nhập</h4>
+            <ul style="margin:8px 0 0;padding-left:18px;line-height:1.7;font-size:0.9rem;color:var(--text-muted);">
+              <li><strong>Xem thử miễn phí:</strong> Bấm nút <em>Làm thử miễn phí 1 đề nhanh</em> ở màn hình mở đầu.
+              </li>
+              <li><strong>Đăng ký / Đăng nhập:</strong> Dùng tài khoản cá nhân (VD mẫu: <code>thinycute</code> /
+                <code>1234</code>) hoặc nhập mã kích hoạt (<code>HOANG-2K</code>, <code>HOANG-15K</code>).</li>
+              <li><strong>Mua bằng mã Key (không cần tài khoản):</strong> Vào tab <em>Nhập mã</em> → nhập họ tên &amp;
+                mã Key bộ đề → quét QR SePay → nhận mã truy cập làm bài ngay.</li>
+            </ul>
+          </div>
+
+          <div class="pricing-box">
+            <h4>2️⃣ Làm bài &amp; Ôn tập lỗi sai</h4>
+            <ul style="margin:8px 0 0;padding-left:18px;line-height:1.7;font-size:0.9rem;color:var(--text-muted);">
+              <li>Chọn <strong>Cấp học (THCS 6–9 / THPT 10–12)</strong>, <strong>Khối lớp</strong>, <strong>Môn
+                  học</strong> và lọc theo dạng đề hoặc số câu.</li>
+              <li>Hỗ trợ đủ 3 phần: <strong>Trắc nghiệm ABCD</strong>, <strong>Đúng/Sai</strong> và <strong>Trả lời
+                  ngắn</strong>.</li>
+              <li>Chấm điểm tức thì: <strong>Xanh lá = Đúng</strong>, <strong>Đỏ = Sai</strong> kèm đáp án đúng, cảnh
+                báo bẫy và lời giải.</li>
+              <li>Câu sai tự lưu vào mục <strong>Câu sai</strong> — bạn có thể bấm <strong>📝 Tạo đề ôn tập từ câu
+                  sai</strong> để luyện lại.</li>
+            </ul>
+          </div>
+
+          <div class="pricing-box">
+            <h4>3️⃣ Tự tạo đề &amp; Kho đề cá nhân</h4>
+            <ul style="margin:8px 0 0;padding-left:18px;line-height:1.7;font-size:0.9rem;color:var(--text-muted);">
+              <li>Vào mục <strong>Tự tạo đề</strong>: tải lên <strong>Word (.docx), PowerPoint (.pptx), Excel, PDF,
+                  TXT</strong> hoặc <strong>Ảnh đề thi (OCR)</strong>.</li>
+              <li>Chọn chế độ <em>Giữ nguyên nội dung gốc</em> hoặc <em>Chuẩn hóa chính tả &amp; định dạng</em>; hệ
+                thống tự đánh dấu câu thiếu đáp án.</li>
+              <li>Chọn <strong>🔒 Lưu vào Kho cá nhân</strong> để lưu riêng tư (chỉ bạn và Admin khi hỗ trợ xem được),
+                làm lại nhiều lần hoặc sao chép.</li>
+              <li><strong>📸 Tìm đề bằng ảnh (AI):</strong> Dành cho Gói Thành viên — tải ảnh câu hỏi để tìm bộ đề tương
+                tự trong kho.</li>
+            </ul>
+          </div>
+
+          <div class="pricing-box">
+            <h4>4️⃣ Thanh toán SePay &amp; Tùy chỉnh giao diện</h4>
+            <ul style="margin:8px 0 0;padding-left:18px;line-height:1.7;font-size:0.9rem;color:var(--text-muted);">
+              <li>Quét mã <strong>VietQR / SePay</strong> đúng số tiền và nội dung chuyển khoản (<code>HCH2K-...</code>
+                / <code>HCH15K-...</code>) để hệ thống tự duyệt sau 3–10 giây.</li>
+              <li>Nếu đã chuyển khoản nhưng chưa mở khóa: mở <strong>💬 Hỏi Admin</strong> → chọn <strong>🛠️ Đã CK chưa
+                  nhận quyền</strong> → gửi mã đơn, số tiền, thời gian giao dịch để Admin duyệt thủ công.</li>
+              <li>Thanh công cụ phía trên: bấm <strong>🎨</strong> để đổi màu sắc &amp; chế độ Sáng/Tối/Tự động;
+                <strong>🔔</strong> bật/tắt thông báo; <strong>🔊</strong> bật/tắt âm thanh.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pricing-box">
+          <h4>🛡️ Hướng dẫn nhanh dành cho Admin (Phạm Hoàng)</h4>
+          <ul style="margin:8px 0 0;padding-left:18px;line-height:1.7;font-size:0.9rem;color:var(--text-muted);">
+            <li><strong>Duyệt học viên &amp; Gói:</strong> Xử lý yêu cầu 2K, 15K, nâng cấp 2K → 15K và xem ảnh biên lai.
+            </li>
+            <li><strong>💰 Giá &amp; Khuyến mãi:</strong> Tự điều chỉnh giá gốc, giá khuyến mãi, thời hạn gói (14 ngày),
+              bật/tắt ưu đãi và tạo mã giảm giá; đơn cũ vẫn giữ nguyên giá lúc mua.</li>
+            <li><strong>📊 Doanh thu &amp; Nhật ký:</strong> Theo dõi doanh thu theo ngày/tuần/tháng/năm, xuất báo cáo
+              Excel (<code>.CSV</code>) và xem nhật ký thao tác Admin.</li>
+            <li><strong>🗂️ Kho đề cá nhân:</strong> Tìm kiếm học viên để xem và hỗ trợ chỉnh sửa đề riêng tư khi cần.
+            </li>
+            <li><strong>💳 Cấu hình &amp; Thông báo:</strong> Cài đặt STK VietQR, SePay Webhook, Google Sheets/Drive và
+              bật Banner thông báo chung trên Trang chủ.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 8: ADMIN PANEL ==================== -->
+      <section class="view" id="view-admin" aria-label="Bảng quản trị Admin">
+        <div class="admin-hero">
+          <div>
+            <span class="hcm-kicker">🛡️ Bảng điều khiển Admin · Phạm Hoàng</span>
+            <h1 class="hcm-title">Quản lý hệ thống OceanStudy</h1>
+            <p class="hcm-sub">Duyệt học viên mới, phân quyền gói <strong>2.000đ (Đề ôn)</strong> &amp; <strong>15.000đ
+                (Toàn hệ thống)</strong>, tạo mã kích hoạt, quản lý đề &amp; cấu hình VietQR.</p>
+          </div>
+          <div class="admin-hero-actions">
+            <button class="btn btn-soft" id="btn-admin-new-quiz" type="button">+ Đăng bài trắc nghiệm</button>
+            <button class="btn btn-soft" id="btn-admin-export-backup" type="button">⬇ Sao lưu dữ liệu</button>
+          </div>
+        </div>
+
+        <div class="admin-stats-grid" id="admin-stats-grid"></div>
+
+        <div class="studio-tabs" style="margin-bottom:20px;">
+          <button class="admin-tab active" data-admin-tab="users" type="button">👥 Duyệt học viên &amp; Gói</button>
+          <button class="admin-tab" data-admin-tab="revenue" type="button">📊 Doanh thu &amp; Nhật ký</button>
+          <button class="admin-tab" data-admin-tab="pricing" type="button">💰 Giá &amp; Khuyến mãi</button>
+          <button class="admin-tab" data-admin-tab="vault" type="button">🗂️ Kho đề cá nhân</button>
+          <button class="admin-tab" data-admin-tab="chat" type="button">💬 Hỗ trợ / Chat <span class="nav-badge"
+              id="admin-chat-badge" hidden>0</span></button>
+          <button class="admin-tab" data-admin-tab="codes" type="button">🔑 Mã Key &amp; Kích hoạt</button>
+          <button class="admin-tab" data-admin-tab="content" type="button">📚 Quản lý đề &amp; Tài liệu</button>
+          <button class="admin-tab" data-admin-tab="settings" type="button">💳 Cấu hình VietQR &amp; Bảo mật</button>
+        </div>
+
+        <!-- ADMIN TAB: USERS -->
+        <div class="admin-panel active" id="admin-panel-users">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <div>
+                <h3>Danh sách học viên &amp; Yêu cầu duyệt</h3>
+                <p>Tách riêng mục duyệt <strong>2.000đ (Đề ôn)</strong> và <strong>15.000đ (Toàn hệ thống)</strong>, ưu
+                  tiên đơn mới nhất lên đầu để không bao giờ sót.</p>
+              </div>
+              <button class="btn btn-soft btn-sm" id="btn-admin-refresh" type="button">🔄 Làm mới</button>
+            </div>
+
+            <!-- Pending Summary Banner -->
+            <div class="admin-pending-summary" id="admin-pending-summary" hidden></div>
+
+            <!-- Plan Queue Split Tabs (2k vs 15k vs Upgrade) -->
+            <div class="grade-pills" id="admin-plan-tabs" style="margin-bottom:12px;">
+              <button class="grade-pill active" data-pfilter="all" type="button">Tất cả mục <span class="gp-count"
+                  id="apc-all">0</span></button>
+              <button class="grade-pill" data-pfilter="quiz" type="button">📝 Mục 2.000đ (Đề ôn) <span class="gp-count"
+                  id="apc-quiz">0</span></button>
+              <button class="grade-pill" data-pfilter="full" type="button">🚀 Mục 15.000đ (Toàn HT) <span
+                  class="gp-count" id="apc-full">0</span></button>
+              <button class="grade-pill" data-pfilter="upgrade" type="button">⏳ Xin nâng 2k → 15k <span class="gp-count"
+                  id="apc-upgrade">0</span></button>
+            </div>
+
+            <!-- Search + Status + Grade Toolbar -->
+            <div class="admin-toolbar-row">
+              <div class="search-box" style="flex:1;min-width:220px;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="text" id="admin-user-search" placeholder="Tìm tên, username, mã CK (HCH2K / HCH15K)..."
+                  style="width:100%;" />
+              </div>
+              <div class="filter-pills" id="admin-user-filters">
+                <button class="filter-pill active" data-ufilter="all" type="button">Tất cả</button>
+                <button class="filter-pill" data-ufilter="pending" type="button">Chờ duyệt</button>
+                <button class="filter-pill" data-ufilter="approved" type="button">Đã duyệt</button>
+                <button class="filter-pill" data-ufilter="blocked" type="button">Đã khóa</button>
+              </div>
+              <div class="filter-pills" id="admin-user-grade-filters">
+                <button class="filter-pill active" data-ugrade="all" type="button">Mọi khối</button>
+                <button class="filter-pill" data-ugrade="6" type="button">K6</button>
+                <button class="filter-pill" data-ugrade="7" type="button">K7</button>
+                <button class="filter-pill" data-ugrade="8" type="button">K8</button>
+                <button class="filter-pill" data-ugrade="9" type="button">K9</button>
+                <button class="filter-pill" data-ugrade="10" type="button">K10</button>
+                <button class="filter-pill" data-ugrade="11" type="button">K11</button>
+                <button class="filter-pill" data-ugrade="12" type="button">K12</button>
+              </div>
+            </div>
+
+            <!-- Storage health bar (prevents silent full localStorage) -->
+            <div class="admin-storage-bar" id="admin-storage-bar">
+              <div style="flex:1;min-width:180px;">
+                <small id="admin-storage-text">Bộ nhớ trình duyệt: 0%</small>
+                <div class="progress-track" style="height:6px;margin-top:4px;">
+                  <div class="progress-fill" id="admin-storage-fill" style="width:0%"></div>
+                </div>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-admin-clean-receipts" type="button"
+                title="Xóa ảnh biên lai của các tài khoản ĐÃ DUYỆT để giải phóng bộ nhớ (giữ nguyên tài khoản, mã CK & doanh thu)">🧹
+                Dọn ảnh đã duyệt</button>
+            </div>
+
+            <div id="admin-users-list" class="admin-list"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB: REVENUE & ACTIVITY LOGS -->
+        <div class="admin-panel" id="admin-panel-revenue">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <div>
+                <h3>📊 Báo cáo doanh thu &amp; Nhật ký hoạt động</h3>
+                <p>Phân biệt rõ <strong>doanh thu thực nhận</strong> với đơn chờ thanh toán / giao dịch lỗi. Hỗ trợ lọc
+                  theo thời gian và xuất Excel.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <select id="admin-rev-period" class="select-input">
+                  <option value="all">Toàn thời gian</option>
+                  <option value="day">Hôm nay</option>
+                  <option value="week">7 ngày qua</option>
+                  <option value="month">Tháng này</option>
+                  <option value="year">Năm nay</option>
+                </select>
+                <button class="btn btn-emerald btn-sm" id="btn-export-revenue-csv" type="button">📥 Xuất báo cáo Excel
+                  (.CSV)</button>
+              </div>
+            </div>
+            <div class="admin-stats-grid" id="admin-rev-stats" style="margin-bottom:16px;"></div>
+            <div class="admin-rev-chart-box" id="admin-rev-chart" style="margin-bottom:18px;"></div>
+            <h4 style="margin:12px 0 8px;">📜 Nhật ký thao tác Admin &amp; Duyệt thanh toán</h4>
+            <div id="admin-activity-logs" class="admin-list" style="max-height:280px;overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB: FLEXIBLE PRICING & PROMOTIONS -->
+        <div class="admin-panel" id="admin-panel-pricing">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <div>
+                <h3>💰 Quản lý giá linh hoạt &amp; Chương trình khuyến mãi</h3>
+                <p>Gói 15.000đ chỉ là giá khuyến mãi tham khảo. Giá mới chỉ áp dụng cho đơn tạo sau khi cập nhật — đơn
+                  cũ giữ nguyên giá tại thời điểm mua.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-save-pricing" type="button">💾 Lưu cấu hình giá</button>
+            </div>
+
+            <div class="pricing-admin-grid">
+              <div class="pricing-box">
+                <h4>🚀 Gói Thành viên (Toàn hệ thống)</h4>
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="cfg-price-full-orig">Giá gốc (VNĐ)</label>
+                    <input type="number" id="cfg-price-full-orig" class="text-input" min="0" step="1000"
+                      value="30000" />
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-price-full-promo">Giá khuyến mãi / hiện tại (VNĐ)</label>
+                    <input type="number" id="cfg-price-full-promo" class="text-input" min="0" step="1000"
+                      value="15000" />
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="cfg-full-duration-days">Thời hạn sử dụng (ngày)</label>
+                    <input type="number" id="cfg-full-duration-days" class="text-input" min="1" max="365" value="14" />
+                  </div>
+                  <div class="form-field">
+                    <label class="switch-label" style="margin-top:24px;">
+                      <input type="checkbox" id="cfg-promo-full-on" checked />
+                      <span>Bật hiển thị khuyến mãi</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="cfg-promo-full-start">Bắt đầu KM (tùy chọn)</label>
+                    <input type="date" id="cfg-promo-full-start" class="text-input" />
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-promo-full-end">Kết thúc KM (tùy chọn)</label>
+                    <input type="date" id="cfg-promo-full-end" class="text-input" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="pricing-box">
+                <h4>📝 Gói Đề ôn lẻ (Cơ bản 2K)</h4>
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="cfg-price-quiz-orig">Giá gốc (VNĐ)</label>
+                    <input type="number" id="cfg-price-quiz-orig" class="text-input" min="0" step="1000" value="5000" />
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-price-quiz-promo">Giá khuyến mãi / hiện tại (VNĐ)</label>
+                    <input type="number" id="cfg-price-quiz-promo" class="text-input" min="0" step="1000"
+                      value="2000" />
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label class="switch-label">
+                    <input type="checkbox" id="cfg-promo-quiz-on" />
+                    <span>Bật hiển thị khuyến mãi gói lẻ</span>
+                  </label>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="cfg-promo-quiz-start">Bắt đầu KM</label>
+                    <input type="date" id="cfg-promo-quiz-start" class="text-input" />
+                  </div>
+                  <div class="form-field">
+                    <label for="cfg-promo-quiz-end">Kết thúc KM</label>
+                    <input type="date" id="cfg-promo-quiz-end" class="text-input" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--border);">
+              <h4 style="margin:0 0 8px;">🏷️ Mã giảm giá / Ưu đãi riêng</h4>
+              <div class="code-creator-row">
+                <input type="text" id="coupon-code-inp" class="text-input code-input-upper" placeholder="VD: GIAM5K"
+                  style="max-width:150px;" />
+                <select id="coupon-type-sel" class="text-input" style="max-width:150px;">
+                  <option value="fixed">Giảm tiền (VNĐ)</option>
+                  <option value="percent">Giảm %</option>
+                </select>
+                <input type="number" id="coupon-val-inp" class="text-input" min="1" value="3000"
+                  style="max-width:120px;" />
+                <select id="coupon-target-sel" class="text-input" style="max-width:160px;">
+                  <option value="all">Mọi gói</option>
+                  <option value="full">Chỉ gói 15K</option>
+                  <option value="quiz">Chỉ gói 2K</option>
+                </select>
+                <button class="btn btn-soft btn-sm" id="btn-add-coupon" type="button">+ Thêm mã giảm giá</button>
+              </div>
+              <div id="admin-coupons-list" class="admin-list" style="margin-top:10px;"></div>
+            </div>
+
+            <h4 style="margin:18px 0 8px;">🕒 Lịch sử thay đổi giá</h4>
+            <div id="admin-price-history" class="admin-list" style="max-height:220px;overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB: PERSONAL VAULT MANAGER -->
+        <div class="admin-panel" id="admin-panel-vault">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <div>
+                <h3>🗂️ Quản lý kho đề cá nhân của học viên</h3>
+                <p>Tìm kiếm người dùng, xem bộ đề riêng tư, nội dung, đáp án, lời giải và hỗ trợ chỉnh sửa khi cần (mọi
+                  thao tác được ghi nhật ký).</p>
+              </div>
+            </div>
+            <div class="search-box" style="max-width:380px;margin-bottom:14px;">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="text" id="admin-vault-search" placeholder="Tìm tên học viên, username hoặc tên đề..."
+                style="width:100%;" />
+            </div>
+            <div id="admin-vault-list" class="admin-list"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB: SUPPORT CHAT -->
+        <div class="admin-panel" id="admin-panel-chat">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <div>
+                <h3>Hộp thư hỗ trợ &amp; Trò chuyện với học viên</h3>
+                <p>Xử lý nhanh các lỗi đăng nhập, kiểm tra biên lai 2k/15k, báo lỗi đề hoặc hướng dẫn trực tiếp (hỗ trợ
+                  đính kèm ảnh chụp màn hình).</p>
+              </div>
+              <div class="filter-pills" id="admin-chat-filters">
+                <button class="filter-pill active" data-chfilter="all" type="button">Tất cả</button>
+                <button class="filter-pill" data-chfilter="unread" type="button">Chưa đọc</button>
+                <button class="filter-pill" data-chfilter="open" type="button">Đang mở</button>
+                <button class="filter-pill" data-chfilter="resolved" type="button">Đã xong</button>
+              </div>
+            </div>
+
+            <div class="admin-chat-layout">
+              <div class="admin-chat-sidebar">
+                <div class="search-box" style="width:100%;margin-bottom:10px;">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input type="text" id="admin-chat-search" placeholder="Tìm tên, username, lỗi..."
+                    style="width:100%;" />
+                </div>
+                <div class="admin-chat-threads" id="admin-chat-threads"></div>
+              </div>
+
+              <div class="admin-chat-main" id="admin-chat-main">
+                <div class="empty-state" style="margin:auto;border:none;background:transparent;">
+                  <div class="empty-state-icon">💬</div>
+                  <h3>Chọn một cuộc trò chuyện</h3>
+                  <p>Bấm vào học viên bên trái để đọc lỗi, xem ảnh chụp và trả lời ngay.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB: LICENSE CODES -->
+        <div class="admin-panel" id="admin-panel-codes">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <div>
+                <h3>Tạo mã kích hoạt (License Key)</h3>
+                <p>Gửi mã này cho học viên ngay sau khi nhận chuyển khoản 2.000đ hoặc 15.000đ để tự động mở khóa đúng
+                  gói.</p>
+              </div>
+            </div>
+            <div class="code-creator-row">
+              <input type="text" id="admin-code-note" class="text-input" placeholder="Ghi chú (VD: Lớp 12A1 - Bảo)" />
+              <select id="admin-code-plan" class="text-input" style="max-width:210px;" title="Loại gói mở khóa">
+                <option value="quiz">Gói Đề ôn (2.000đ)</option>
+                <option value="full">Gói Toàn hệ thống (15.000đ)</option>
+                <option value="deck_key">🔑 Mã Key bộ đề (mua không cần TK)</option>
+              </select>
+              <select id="admin-code-deck" class="text-input" style="max-width:220px;" hidden
+                title="Chọn bộ đề gắn với Key"></select>
+              <input type="number" id="admin-code-max" class="text-input" min="1" max="500" value="1"
+                style="max-width:120px;" title="Số lượt dùng tối đa" />
+              <button class="btn btn-primary" id="btn-admin-gen-code" type="button">⚡ Tạo mã mới</button>
+            </div>
+            <div id="admin-codes-list" class="admin-list" style="margin-top:16px;"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB: CONTENT -->
+        <div class="admin-panel" id="admin-panel-content">
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <div>
+                <h3>Quản lý bộ đề đã đăng &amp; Tài liệu học tập</h3>
+                <p>Chỉnh sửa hoặc gỡ bỏ các bài trắc nghiệm và tài liệu hiển thị cho học viên.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-admin-open-studio" type="button">+ Đăng đề / Thêm tài
+                liệu</button>
+            </div>
+            <div class="filter-pills" id="admin-content-grade-filters" style="margin-bottom:14px;">
+              <button class="filter-pill active" data-cgrade="all" type="button">Tất cả khối</button>
+              <button class="filter-pill" data-cgrade="6" type="button">Lớp 6</button>
+              <button class="filter-pill" data-cgrade="7" type="button">Lớp 7</button>
+              <button class="filter-pill" data-cgrade="8" type="button">Lớp 8</button>
+              <button class="filter-pill" data-cgrade="9" type="button">Lớp 9</button>
+              <button class="filter-pill" data-cgrade="10" type="button">Lớp 10</button>
+              <button class="filter-pill" data-cgrade="11" type="button">Lớp 11</button>
+              <button class="filter-pill" data-cgrade="12" type="button">Lớp 12</button>
+            </div>
+            <div class="admin-subject-picker-box">
+              <div
+                style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <strong style="font-size:0.86rem;color:var(--primary-deep);">📋 Danh sách môn theo khối — bấm vào môn để
+                  đăng đề đúng ngay:</strong>
+              </div>
+              <div class="admin-subject-grid" id="admin-subject-picker"></div>
+            </div>
+            <h4 style="margin:6px 0 10px;">Bộ đề do Admin / người dùng tạo</h4>
+            <div id="admin-decks-list" class="admin-list"></div>
+            <h4 style="margin:20px 0 10px;">Tài liệu tự động thêm</h4>
+            <div id="admin-docs-list" class="admin-list"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB: SETTINGS -->
+        <div class="admin-panel" id="admin-panel-settings">
+          <div class="admin-card">
+            <h3>Cấu hình chuyển khoản VietQR &amp; Mật khẩu Admin</h3>
+            <p style="color:var(--text-muted);font-size:0.88rem;margin:4px 0 18px;">
+              Hệ thống sẽ tự tạo mã <strong>VietQR chuẩn ngân hàng Việt Nam</strong> dựa theo thông tin bên dưới.
+            </p>
+            <div class="settings-grid">
+              <div class="form-field">
+                <label for="cfg-bank-id">Ngân hàng (mã VietQR)</label>
+                <select id="cfg-bank-id" class="text-input">
+                  <option value="MB" selected>MB Bank (MB)</option>
+                  <option value="VCB">Vietcombank (VCB)</option>
+                  <option value="TCB">Techcombank (TCB)</option>
+                  <option value="ACB">ACB</option>
+                  <option value="BIDV">BIDV</option>
+                  <option value="ICB">VietinBank (ICB)</option>
+                  <option value="TPB">TPBank (TPB)</option>
+                  <option value="VPB">VPBank (VPB)</option>
+                  <option value="STB">Sacombank (STB)</option>
+                  <option value="VBA">Agribank (VBA)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="cfg-account-no">Số tài khoản nhận tiền</label>
+                <input type="text" id="cfg-account-no" class="text-input" placeholder="VD: 0398328943" />
+              </div>
+              <div class="form-field">
+                <label for="cfg-account-name">Tên chủ tài khoản (IN HOA)</label>
+                <input type="text" id="cfg-account-name" class="text-input" placeholder="VD: PHAM MINH HOANG" />
+              </div>
+              <div class="form-field">
+                <label for="cfg-price-quiz">Giá Gói Đề ôn có sẵn (VNĐ)</label>
+                <input type="number" id="cfg-price-quiz" class="text-input" min="0" step="1000" value="2000" />
+              </div>
+              <div class="form-field">
+                <label for="cfg-price-full">Giá Gói Toàn hệ thống (VNĐ)</label>
+                <input type="number" id="cfg-price-full" class="text-input" min="0" step="1000" value="15000" />
+              </div>
+              <div class="form-field">
+                <label for="cfg-admin-pass">Mật khẩu Admin mới (để trống nếu giữ nguyên)</label>
+                <input type="password" id="cfg-admin-pass" class="text-input" placeholder="Nhập mật khẩu mới..." />
+              </div>
+              <div class="form-field">
+                <label for="cfg-zalo">Số Zalo / Liên hệ hỗ trợ</label>
+                <input type="text" id="cfg-zalo" class="text-input" placeholder="VD: 09xx xxx xxx" />
+              </div>
+              <div class="form-field form-span-2">
+                <label for="cfg-announce-text">📢 Thông báo chung hiển thị cho học viên (tùy chọn)</label>
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                  <input type="text" id="cfg-announce-text" class="text-input"
+                    placeholder="VD: Đã cập nhật bộ đề thi thử mới & ưu đãi gói 15K!" style="flex:1;min-width:220px;" />
+                  <label class="switch-label" style="margin:0;">
+                    <input type="checkbox" id="cfg-announce-on" />
+                    <span>Hiển thị</span>
+                  </label>
+                </div>
+              </div>
+              <div class="form-field form-span-2">
+                <label>Mã QR thanh toán áp dụng cho cả gói 2.000đ &amp; 15.000đ</label>
+                <div
+                  style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px;border:1.5px dashed var(--border);border-radius:14px;background:var(--bg-soft);">
+                  <img id="cfg-qr-preview" src="qr-pham-minh-hoang.png" alt="Mã QR hiện tại"
+                    style="width:92px;height:100px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--border);padding:4px;" />
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <small style="color:var(--text-muted);">Đang hiển thị mã QR gốc của <strong>PHAM MINH HOANG</strong>
+                      trong cả 2 gói.</small>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                        🖼️ Đổi ảnh QR
+                        <input type="file" id="cfg-qr-upload" accept="image/*" hidden />
+                      </label>
+                      <button class="btn btn-ghost btn-sm" id="btn-cfg-qr-reset" type="button">↩ Dùng QR gốc</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <button class="btn btn-primary" id="btn-save-settings" type="button">💾 Lưu cấu hình</button>
+              <label class="btn btn-soft" style="cursor:pointer;">
+                📥 Nhập file sao lưu JSON
+                <input type="file" id="admin-import-backup" accept=".json" hidden />
+              </label>
+            </div>
+
+            <div class="backend-note"
+              style="margin-top:18px;border-color:rgba(2,132,199,0.4);background:var(--primary-soft);">
+              <div
+                style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+                <strong>☁️ Trình lưu hệ thống Google Sheets &amp; Google Drive (0đ)</strong>
+                <span class="tag" id="cloud-status-badge">Chưa kết nối (đang lưu trên máy)</span>
+              </div>
+              <p style="margin:0 0 10px;font-size:0.84rem;color:var(--text-muted);">
+                Dán đường dẫn Web App (kết thúc bằng <code>/exec</code>) lấy từ file <code>google-apps-script.gs</code>.
+                Học viên trên mọi điện thoại sẽ đồng bộ thẳng về bảng tính &amp; ảnh biên lai tự cất vào Google Drive
+                của bạn!
+              </p>
+              <div class="form-field" style="margin-bottom:10px;">
+                <label for="cfg-cloud-url">URL Google Apps Script (Web App)</label>
+                <input type="url" id="cfg-cloud-url" class="text-input"
+                  placeholder="https://script.google.com/macros/s/..../exec" />
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button class="btn btn-primary btn-sm" id="btn-cloud-test" type="button">🔌 Kiểm tra kết nối</button>
+                <button class="btn btn-soft btn-sm" id="btn-cloud-pull" type="button">⬇ Tải dữ liệu từ Sheet</button>
+                <button class="btn btn-emerald btn-sm" id="btn-cloud-push" type="button">⬆ Đẩy dữ liệu hiện tại lên
+                  Sheet</button>
+              </div>
+              <small style="display:block;margin-top:8px;color:var(--text-subtle);">Xem hướng dẫn 5 phút trong file
+                <code>HUONG-DAN-GOOGLE-SHEET.md</code>. Khi xuất bản web lên Internet, dán cùng URL này vào dòng
+                <code>DEFAULT_CLOUD_API_URL</code> trong <code>app.js</code> để mọi học sinh tự nối sẵn!</small>
+            </div>
+
+            <div class="backend-note"
+              style="margin-top:14px;border-color:rgba(16,185,129,0.45);background:var(--emerald-soft);">
+              <div
+                style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+                <strong>⚡ Tự động duyệt chuyển khoản 24/7 (SePay Webhook)</strong>
+                <span class="tag" id="auto-approve-badge">Chưa đặt mã bí mật</span>
+              </div>
+              <p style="margin:0 0 10px;font-size:0.84rem;color:var(--text-muted);">
+                Khi học sinh quét VietQR đúng số tiền &amp; nội dung (<code>HCH2K-...</code> / <code>HCH15K-...</code>),
+                SePay sẽ tự bắn biến động số dư về Google Sheets để <strong>mở khóa tài khoản sau 3–10 giây</strong> mà
+                bạn không cần duyệt tay!
+              </p>
+              <div class="form-row-2" style="margin-bottom:10px;">
+                <div class="form-field">
+                  <label for="cfg-webhook-token">Mã bí mật Webhook (Token)</label>
+                  <div style="display:flex;gap:6px;">
+                    <input type="text" id="cfg-webhook-token" class="text-input" placeholder="VD: hch_9f8a2c..." />
+                    <button class="btn btn-soft btn-sm" id="btn-gen-webhook-token" type="button"
+                      style="white-space:nowrap;">🎲 Tạo mã</button>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="cfg-webhook-url">Link Webhook dán vào SePay</label>
+                  <div style="display:flex;gap:6px;">
+                    <input type="text" id="cfg-webhook-url" class="text-input" readonly
+                      placeholder="Lưu cấu hình để sinh link..." />
+                    <button class="btn btn-primary btn-sm" id="btn-copy-webhook-url" type="button"
+                      style="white-space:nowrap;">Chép</button>
+                  </div>
+                </div>
+              </div>
+              <div
+                style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 6px;">
+                <strong style="font-size:0.82rem;">Lịch sử giao dịch ngân hàng gần nhất (tab
+                  <code>GiaoDich</code>)</strong>
+                <button class="btn btn-ghost btn-sm" id="btn-refresh-tx-log" type="button">🔄 Cập nhật</button>
+              </div>
+              <div id="admin-tx-list" class="admin-list" style="max-height:220px;overflow-y:auto;"></div>
+              <small style="display:block;margin-top:8px;color:var(--text-subtle);">Xem hướng dẫn từng bước cực dễ hiểu
+                trong file <code>HUONG-DAN-TU-DONG-DUYET.md</code>.</small>
+            </div>
+
+            <div class="backend-note" style="margin-top:14px;">
+              <strong>🛡️ Đặc quyền Admin (<code>admin</code> / mật khẩu hiện tại):</strong>
+              Duyệt hoặc khóa học viên · Nâng/hạ gói <code>2.000đ</code> ↔ <code>15.000đ</code> · Xem ảnh biên lai · Tạo
+              mã kích hoạt theo gói · Đăng/sửa/xóa mọi đề &amp; tài liệu · Đổi STK VietQR, giá gói &amp; mật khẩu Admin
+              · Sao lưu/khôi phục toàn bộ dữ liệu.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <strong>🌊 OceanStudy</strong> · Sáng lập và phát triển bởi <strong>Phạm Hoàng</strong> · © 2026 OceanStudy
+      <span>Cùng chia sẻ tri thức – Cùng phát triển tương lai. ✨</span>
+    </footer>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav" aria-label="Điều hướng di động">
+      <button class="mnav-btn active" data-view="home" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z" />
+        </svg>
+        <span>Trang chủ</span>
+      </button>
+      <button class="mnav-btn" data-view="docs" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+        <span>Tài liệu</span>
+      </button>
+      <button class="mnav-btn" data-view="vault" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 10h18" />
+        </svg>
+        <span>Kho riêng</span>
+      </button>
+      <button class="mnav-btn" data-view="studio" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <span>Tạo đề</span>
+      </button>
+      <button class="mnav-btn" data-view="guide" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        <span>Hướng dẫn</span>
+      </button>
+      <button class="mnav-btn" data-view="review" type="button" style="position:relative;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        <span>Câu sai</span>
+        <span class="mnav-badge" id="mnav-wrong-badge" hidden>0</span>
+      </button>
+      <button class="mnav-btn" data-view="admin" id="mnav-admin-btn" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <span>Admin</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- VietQR 2.000đ Payment Modal -->
+  <div class="modal-backdrop" id="payment-modal" hidden>
+    <div class="modal-dialog modal-wide">
+      <div class="pay-head">
+        <div>
+          <span class="tag tag-custom">Bước cuối · Gửi xác nhận chờ Admin duyệt</span>
+          <h3 style="margin:6px 0 4px;">Quét mã chuyển khoản <span id="pay-amount-text">2.000đ</span></h3>
+          <p style="margin:0;">Chuyển khoản xong → đính kèm biên lai (hoặc mã giao dịch) → bấm <strong>Gửi xác
+              nhận</strong>. Tài khoản chỉ mở khóa sau khi <strong>Admin Phạm Minh Hoàng duyệt</strong>.</p>
+        </div>
+        <button class="icon-btn" id="btn-close-pay" type="button" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="pay-grid">
+        <div class="pay-qr-box">
+          <img id="pay-qr-img" src="qr-pham-minh-hoang.png" alt="Mã VietQR PHAM MINH HOANG"
+            title="Bấm để phóng to mã QR" />
+          <small id="pay-qr-fallback">Quét bằng app Ngân hàng / MoMo / ZaloPay · Bấm ảnh để phóng to</small>
+          <button class="btn btn-soft btn-sm" id="btn-toggle-qr-mode" type="button" style="margin-top:8px;width:100%;">⚡
+            QR tự điền số tiền (VietQR)</button>
+        </div>
+        <div class="pay-info-box">
+          <div class="pay-info-line"><span>Ngân hàng</span><strong id="pay-bank-name">MB</strong></div>
+          <div class="pay-info-line"><span>Số tài khoản</span><strong id="pay-acc-no">0398328943</strong></div>
+          <div class="pay-info-line"><span>Chủ tài khoản</span><strong id="pay-acc-name">PHAM MINH HOANG</strong></div>
+          <div class="pay-info-line"><span>Số tiền</span><strong class="text-ocean" id="pay-amount-val">2.000
+              VNĐ</strong></div>
+          <div class="pay-info-line"><span>Nội dung CK</span><strong class="pay-memo" id="pay-memo">HCH-USER</strong>
+          </div>
+
+          <div class="form-field" style="margin-top:14px;">
+            <label for="pay-receipt-input">Ảnh biên lai chuyển khoản <span style="color:var(--rose);">*</span> <small
+                style="font-weight:500;color:var(--text-subtle);">(bắt buộc ảnh hoặc mã giao dịch)</small></label>
+            <input type="file" id="pay-receipt-input" accept="image/*" class="text-input" />
+            <img id="pay-receipt-preview" alt="Xem trước biên lai" hidden
+              style="max-height:110px;border-radius:10px;margin-top:8px;border:1px solid var(--border);" />
+          </div>
+          <div class="form-field" style="margin-top:10px;">
+            <label for="pay-tx-note">Mã giao dịch / Tên người chuyển khoản</label>
+            <input type="text" id="pay-tx-note" class="text-input" placeholder="VD: Nguyen Van A - CK luc 14:30" />
+          </div>
+          <div class="form-field" style="margin-top:8px;">
+            <label for="pay-coupon-input">Mã giảm giá (nếu có)</label>
+            <div style="display:flex;gap:6px;">
+              <input type="text" id="pay-coupon-input" class="text-input code-input-upper" placeholder="VD: GIAM5K" />
+              <button class="btn btn-soft btn-sm" id="btn-apply-coupon" type="button" style="white-space:nowrap;">Áp
+                dụng</button>
+            </div>
+            <small id="pay-coupon-msg" hidden style="display:block;margin-top:4px;"></small>
+          </div>
+          <div id="pay-auto-status" class="auth-pending-box" hidden style="margin-top:10px;font-size:0.82rem;"></div>
+          <div id="pay-submit-error" class="auth-status-box" hidden
+            style="margin-top:10px;color:var(--rose);border-color:rgba(225,29,72,0.35);background:rgba(225,29,72,0.08);">
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" style="flex:1;" id="btn-submit-payment" type="button">📤 Gửi xác nhận &amp;
+              chờ Admin duyệt</button>
+            <button class="btn btn-ghost" id="btn-copy-memo" type="button">Chép nội dung</button>
+          </div>
+          <button class="btn btn-emerald btn-block btn-sm" id="btn-pay-switch-full" type="button" hidden
+            style="margin-top:8px;">🚀 Hoặc nâng cấp Toàn hệ thống 15.000đ / 2 tuần (mở TẤT CẢ đề &amp; mọi
+            môn)</button>
+          <small style="display:block;margin-top:8px;color:var(--text-subtle);">⏳ Sau khi gửi, tài khoản vẫn giữ trạng
+            thái <strong>Chờ duyệt</strong> cho tới khi Admin kiểm tra &amp; mở khóa. Hỗ trợ: <span
+              id="pay-zalo-text">Liên hệ Phạm Hoàng</span></small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Document Reader Modal -->
+  <div class="modal-backdrop" id="doc-modal" hidden>
+    <div class="modal-dialog modal-wide">
+      <div class="pay-head">
+        <div>
+          <span class="tag" id="doc-modal-subject">Tài liệu</span>
+          <h3 id="doc-modal-title" style="margin:6px 0 2px;">Tên tài liệu</h3>
+          <small id="doc-modal-meta" style="color:var(--text-subtle);"></small>
+        </div>
+        <button class="icon-btn" id="btn-close-doc" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div id="doc-modal-svg" class="question-svg-wrap" hidden></div>
+      <div id="doc-modal-body" class="doc-reader-body"></div>
+      <div class="modal-actions">
+        <button class="btn btn-soft" id="btn-doc-to-quiz" type="button">⚡ Chuyển thành đề trắc nghiệm</button>
+        <button class="btn btn-primary" id="btn-doc-download" type="button">⬇ Tải file .TXT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" hidden>
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" id="btn-close-lightbox" type="button" aria-label="Đóng ảnh">✕</button>
+      <img id="lightbox-img" src="" alt="Phóng to ảnh" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Name Edit Modal -->
+  <div class="modal-backdrop" id="name-modal" hidden>
+    <div class="modal-dialog">
+      <h3>Tên hiển thị của bạn</h3>
+      <p>OceanStudy sẽ dùng tên này cho mọi lời chào và lời chúc mỗi ngày 🌟</p>
+      <input type="text" id="student-name-input" class="text-input" maxlength="32" placeholder="Nhập tên của bạn..." />
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btn-cancel-name" type="button">Hủy</button>
+        <button class="btn btn-primary" id="btn-save-name" type="button">Lưu tên</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-backdrop" id="confirm-modal" hidden>
+    <div class="modal-dialog">
+      <h3 id="confirm-title">Xác nhận</h3>
+      <p id="confirm-message">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btn-confirm-cancel" type="button">Hủy</button>
+        <button class="btn btn-danger" id="btn-confirm-ok" type="button">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Profile / Logout Modal -->
+  <div class="modal-backdrop" id="profile-modal" hidden>
+    <div class="modal-dialog">
+      <h3 id="profile-name">Tài khoản</h3>
+      <p id="profile-meta" style="margin-bottom:14px;"></p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-soft btn-block" id="btn-profile-admin" type="button" hidden>🛡️ Mở bảng quản trị
+          Admin</button>
+        <button class="btn btn-amber btn-block" id="btn-profile-pay" type="button" hidden>🚀 Nâng cấp Toàn hệ thống
+          (15.000đ)</button>
+        <button class="btn btn-danger btn-block" id="btn-profile-logout" type="button">🚪 Đăng xuất / Đổi tài
+          khoản</button>
+        <button class="btn btn-ghost btn-block" id="btn-profile-close" type="button">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Support Chat Button (Gate + App) -->
+  <button class="fab-support" id="btn-fab-support" type="button" title="Trò chuyện với Admin để được hỗ trợ"
+    aria-label="Trò chuyện với Admin">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </svg>
+    <span class="fab-support-label">Hỏi Admin</span>
+    <span class="fab-support-badge" id="fab-support-badge" hidden>0</span>
+  </button>
+
+  <!-- Student / Guest Support Chat Modal -->
+  <div class="modal-backdrop" id="support-chat-modal" hidden>
+    <div class="modal-dialog chat-modal-dialog">
+      <div class="chat-modal-head">
+        <div>
+          <span class="chat-online-dot"></span><strong>Trò chuyện với Admin Phạm Minh Hoàng</strong>
+          <small>Báo lỗi đăng nhập, hỏi duyệt 2k/15k, báo lỗi đề hoặc gửi ảnh chụp màn hình</small>
+        </div>
+        <button class="icon-btn" id="btn-close-support-chat" type="button" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="chat-zalo-strip">
+        <span class="chat-zalo-info">📱 Zalo hỗ trợ nhanh: <strong id="chat-zalo-phone">0398328943</strong></span>
+        <div class="chat-zalo-actions">
+          <button class="chat-chip" id="btn-copy-chat-zalo" type="button">Chép SĐT</button>
+          <a class="btn btn-primary btn-sm" id="link-chat-zalo" href="https://zalo.me/0398328943" target="_blank"
+            rel="noopener noreferrer" style="padding:4px 10px;font-size:0.76rem;text-decoration:none;">💬 Mở Zalo</a>
+        </div>
+      </div>
+
+      <div class="chat-guest-bar" id="chat-guest-bar" hidden>
+        <input type="text" id="chat-guest-name" class="text-input"
+          placeholder="Tên / username của bạn (VD: thinycute)" />
+        <select id="chat-guest-topic" class="text-input">
+          <option value="Lỗi đăng nhập">Lỗi đăng nhập</option>
+          <option value="Chưa được duyệt">Chưa được duyệt 2k/15k</option>
+          <option value="Lỗi thanh toán / biên lai">Lỗi thanh toán / biên lai</option>
+          <option value="Lỗi đề / đáp án">Lỗi đề / đáp án</option>
+          <option value="Hỗ trợ khác">Hỗ trợ khác</option>
+        </select>
+      </div>
+
+      <div class="chat-quick-chips" id="chat-user-quick-chips">
+        <button class="chat-chip" type="button" data-ai-faq="guide">❓ Cách sử dụng</button>
+        <button class="chat-chip" type="button" data-ai-faq="plan15k">🚀 Gói 15K có gì?</button>
+        <button class="chat-chip" type="button" data-ai-faq="sepay">💳 Thanh toán SePay</button>
+        <button class="chat-chip" type="button" id="btn-chat-sepay-issue">🛠️ Đã CK chưa nhận quyền</button>
+        <button class="chat-chip" type="button"
+          data-quick-msg="Mình muốn gặp trực tiếp Admin Phạm Minh Hoàng để được hỗ trợ ạ!">👤 Gặp Admin</button>
+      </div>
+
+      <!-- SePay Manual Fallback Form (only when SePay has issue) -->
+      <div id="chat-sepay-fallback-box" hidden
+        style="padding:10px 14px;background:var(--amber-soft);border-bottom:1px solid var(--border);">
+        <strong style="font-size:0.84rem;display:block;margin-bottom:6px;">🛠️ Báo sự cố thanh toán SePay (chuyển Admin
+          kiểm tra thủ công)</strong>
+        <div class="form-row-2" style="gap:6px;margin-bottom:6px;">
+          <input type="text" id="sepay-fb-order" class="text-input" placeholder="Mã đơn / Nội dung CK (HCH...)" />
+          <input type="number" id="sepay-fb-amount" class="text-input" placeholder="Số tiền đã chuyển (VNĐ)" />
+        </div>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="sepay-fb-time" class="text-input" placeholder="Thời gian GD (VD: 20:15 29/12)"
+            style="flex:1;" />
+          <button class="btn btn-primary btn-sm" id="btn-send-sepay-fallback" type="button">Gửi Admin kiểm tra</button>
+          <button class="btn btn-ghost btn-sm" id="btn-close-sepay-fallback" type="button">Hủy</button>
+        </div>
+      </div>
+
+      <div class="chat-messages-box" id="support-chat-messages"></div>
+
+      <div class="chat-attach-preview" id="support-attach-preview" hidden>
+        <img id="support-attach-img" src="" alt="Ảnh đính kèm" />
+        <button class="btn btn-ghost btn-sm" id="btn-support-rm-attach" type="button">Gỡ ảnh ✕</button>
+      </div>
+
+      <form class="chat-composer" id="support-chat-form" autocomplete="off">
+        <label class="icon-btn chat-attach-btn" title="Gửi ảnh chụp lỗi / biên lai" style="cursor:pointer;">
+          🖼️
+          <input type="file" id="support-attach-input" accept="image/*" hidden />
+        </label>
+        <input type="text" id="support-chat-input" class="text-input"
+          placeholder="Nhập tin nhắn mô tả lỗi hoặc câu hỏi..." />
+        <button class="btn btn-primary" type="submit">Gửi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Theme & Color Customizer Modal -->
+  <div class="modal-backdrop" id="customizer-modal" hidden>
+    <div class="modal-dialog" style="max-width:460px;">
+      <div class="pay-head">
+        <div>
+          <span class="tag tag-custom">Cá nhân hóa giao diện</span>
+          <h3 style="margin:6px 0 2px;">🎨 Tùy chỉnh màu sắc &amp; Chế độ</h3>
+          <small style="color:var(--text-muted);">Xem trước trực tiếp ngay khi chọn — tự động lưu theo tài khoản/thiết
+            bị.</small>
+        </div>
+        <button class="icon-btn" id="btn-close-customizer" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="form-field" style="margin-top:12px;">
+        <label>Chế độ hiển thị</label>
+        <div class="filter-pills" id="customizer-mode-pills">
+          <button class="filter-pill active" data-tmode="light" type="button">☀️ Sáng</button>
+          <button class="filter-pill" data-tmode="dark" type="button">🌙 Tối</button>
+          <button class="filter-pill" data-tmode="auto" type="button">🖥️ Tự động</button>
+        </div>
+      </div>
+      <div class="form-row-2" style="margin-top:10px;">
+        <div class="form-field">
+          <label for="cust-primary">Màu chủ đạo</label>
+          <input type="color" id="cust-primary" class="color-picker-input" value="#0284c7" />
+        </div>
+        <div class="form-field">
+          <label for="cust-secondary">Màu phụ / nhấn</label>
+          <input type="color" id="cust-secondary" class="color-picker-input" value="#0ea5e9" />
+        </div>
+        <div class="form-field">
+          <label for="cust-bg">Màu nền (chế độ sáng)</label>
+          <input type="color" id="cust-bg" class="color-picker-input" value="#f0f7ff" />
+        </div>
+        <div class="form-field">
+          <label for="cust-btn">Màu nút bấm</label>
+          <input type="color" id="cust-btn" class="color-picker-input" value="#0284c7" />
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end;">
+        <button class="btn btn-ghost btn-sm" id="btn-reset-customizer" type="button">↩ Mặc định Xanh Biển</button>
+        <button class="btn btn-primary btn-sm" id="btn-done-customizer" type="button">Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Image Deck Search Modal (15K Membership Perk) -->
+  <div class="modal-backdrop" id="image-search-modal" hidden>
+    <div class="modal-dialog modal-wide">
+      <div class="pay-head">
+        <div>
+          <span class="tag tag-plan-full">🚀 Đặc quyền Gói Thành viên</span>
+          <h3 style="margin:6px 0 2px;">📸 AI Tìm đề bằng hình ảnh</h3>
+          <p style="margin:0;">Tải ảnh 1 câu hỏi hoặc cả trang đề — AI sẽ nhận diện nội dung và tìm bộ đề tương tự trong
+            kho.</p>
+        </div>
+        <button class="icon-btn" id="btn-close-img-search" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div id="img-search-gate" hidden style="text-align:center;padding:24px;">
+        <div style="font-size:2.2rem;">🔒</div>
+        <h4>Tính năng dành riêng cho Gói Thành viên</h4>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Nâng cấp gói thành viên để dùng AI quét ảnh tìm đề và mở
+          toàn bộ kho đề &amp; tài liệu.</p>
+        <button class="btn btn-primary" id="btn-img-search-upgrade" type="button">🚀 Nâng cấp ngay</button>
+      </div>
+      <div id="img-search-body">
+        <div class="dropzone" style="padding:20px;margin-top:10px;">
+          <input type="file" id="ai-img-search-input" accept="image/*" hidden />
+          <button class="btn btn-primary" id="btn-pick-ai-search-img" type="button">📷 Chọn ảnh câu hỏi / trang
+            đề</button>
+          <small style="display:block;margin-top:6px;color:var(--text-subtle);">Hỗ trợ PNG, JPG, WEBP</small>
+        </div>
+        <div id="ai-img-search-status" hidden style="margin-top:10px;font-size:0.86rem;color:var(--primary-deep);">
+        </div>
+        <div id="ai-img-search-extracted" hidden style="margin-top:10px;">
+          <strong style="font-size:0.84rem;">Nội dung AI nhận diện:</strong>
+          <div id="ai-img-search-text"
+            style="padding:10px;background:var(--bg-soft);border-radius:10px;font-size:0.84rem;margin-top:4px;max-height:110px;overflow-y:auto;">
+          </div>
+        </div>
+        <div id="ai-img-search-results" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
